@@ -20,7 +20,7 @@
 ## 기술 스택
 
 - 순수 정적 HTML / CSS / JavaScript (빌드 도구·외부 CDN·추적 스크립트 없음)
-- GitHub Pages 배포, `sitemap.xml` · `robots.txt` · Open Graph · `favicon.svg` 포함
+- Vercel 배포(`https://pognae-quick-tools.vercel.app`), `sitemap.xml` · `robots.txt` · Open Graph · `favicon.svg` 포함
 - 모든 계산·이미지 처리는 클라이언트(브라우저)에서만 실행
 
 ## 로컬 실행
