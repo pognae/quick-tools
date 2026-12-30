@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://pognae-quick-tools.vercel.app/sitemap.xml
+Sitemap: https://quicktools-kr.vercel.app/sitemap.xml
