@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1초 이미지 손질 툴 — 압축·포맷 변환·리사이즈 (서버 전송 없음) | 퀵툴</title>
+  <meta name="description" content="이미지를 목표 용량에 맞춰 자동 압축하고 WebP·PNG·JPG로 변환하며 가로 1200px·1200×800·1:1 정사각·3:4 증명사진 비율로 리사이즈합니다. 모든 처리는 브라우저 안에서만 실행되고 서버로 전송되지 않습니다.">
+  <link rel="canonical" href="https://pognae.github.io/quick-tools/image/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="서버 전송 없는 1초 이미지 손질 툴 | 퀵툴">
+  <meta property="og:description" content="용량 맞춤 압축, WebP·PNG·JPG 변환, 규격 리사이즈, 즉시 다운로드. 100% 로컬 처리.">
+  <meta property="og:url" content="https://pognae.github.io/quick-tools/image/">
+  <meta property="og:locale" content="ko_KR">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="brand-mark">Q</span>퀵툴</a>
+    <nav class="site-nav"><a href="../">← 전체 도구</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="tool-head">
+    <div class="crumb"><a href="../">퀵툴</a> / 이미지 손질</div>
+    <h1>1초 이미지 손질 툴</h1>
+    <p class="lead">목표 용량에 맞춘 압축, WebP·PNG·JPG 포맷 변환, 자주 쓰는 규격 리사이즈를 한 화면에서 끝냅니다. 파일을 고르는 즉시 결과가 만들어지고 버튼 한 번으로 다운로드합니다.</p>
+    <p class="note mt8" style="display:inline-block;background:var(--accent-soft);color:var(--accent-ink);font-weight:650;padding:6px 10px;border-radius:8px;margin-top:10px">모든 처리는 내 브라우저 안에서만 실행됩니다. 이미지는 서버로 전송되지 않고 어디에도 저장되지 않습니다.</p>
+  </div>
+
+  <div class="layout">
+    <div class="stack">
+      <section class="card">
+        <h2>1. 이미지 선택</h2>
+        <label class="dropzone" for="file" id="dropzone">
+          <strong>이미지를 클릭해서 선택</strong>하거나 여기로 끌어다 놓으세요<br>
+          <span style="font-size:12px">JPG · PNG · WebP · GIF · BMP (브라우저가 읽을 수 있는 이미지)</span>
+          <input type="file" id="file" accept="image/*">
+        </label>
+        <div class="file-meta mt8" id="srcMeta">아직 이미지를 선택하지 않았습니다</div>
+      </section>
+
+      <section class="card">
+        <h2>2. 손질 옵션</h2>
+        <div class="field">
+          <label class="field-label">포맷 변환</label>
+          <div class="seg" role="radiogroup" aria-label="포맷">
+            <label><input type="radio" name="fmt" value="image/webp" checked><span>WebP</span></label>
+            <label><input type="radio" name="fmt" value="image/jpeg"><span>JPG</span></label>
+            <label><input type="radio" name="fmt" value="image/png"><span>PNG</span></label>
+          </div>
+          <p class="note mt8" id="fmtNote">WebP는 같은 화질에서 JPG보다 20~30% 작습니다. PNG는 품질 슬라이더와 무관한 무손실입니다.</p>
+        </div>
+
+        <div class="field">
+          <label for="quality">품질 <span class="hint" id="qualityHint">85%</span></label>
+          <div class="row">
+            <input type="range" id="qualityR" min="10" max="100" step="1" value="85" aria-label="품질 슬라이더">
+            <div class="unit-input num-input"><input type="number" id="quality" min="10" max="100" step="1" value="85" inputmode="numeric"><span>%</span></div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="targetMB">목표 용량 <span class="hint">이 용량 이하로 품질 자동 조절</span></label>
+          <div class="row" style="flex-wrap:wrap">
+            <div class="unit-input" style="width:140px"><input type="number" id="targetMB" min="0.1" max="50" step="0.1" value="1" inputmode="decimal"><span>MB</span></div>
+            <button type="button" id="fitBtn" style="height:40px;padding:0 14px;border:1px solid var(--ink);border-radius:8px;background:var(--ink);color:#fff;cursor:pointer;font-weight:700;font-size:13.5px">목표 용량에 자동 맞추기</button>
+            <span class="note" id="fitNote"></span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="resize">리사이즈</label>
+          <select id="resize">
+            <option value="original">원본 크기 유지</option>
+            <option value="w1200">가로 1200px (비율 유지)</option>
+            <option value="r1200x800">1200×800 (16:9 중앙 크롭)</option>
+            <option value="sq">1:1 정사각 (1080×1080 중앙 크롭)</option>
+            <option value="id34">3:4 증명사진 비율 (900×1200 중앙 크롭)</option>
+            <option value="w800">가로 800px (비율 유지)</option>
+            <option value="custom">직접 입력</option>
+          </select>
+          <div class="row mt12" id="customRow" hidden>
+            <div class="unit-input" style="width:130px"><input type="number" id="customW" min="1" max="10000" value="1200" inputmode="numeric"><span>px</span></div>
+            <span style="color:var(--muted)">×</span>
+            <div class="unit-input" style="width:130px"><input type="number" id="customH" min="1" max="10000" value="800" inputmode="numeric"><span>px</span></div>
+            <label style="display:inline-flex;gap:6px;align-items:center;font-size:13px;color:var(--ink-2)"><input type="checkbox" id="keepRatio" checked style="width:15px;height:15px;accent-color:var(--accent)"> 비율 유지</label>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="stack sticky">
+      <section class="card result-hero">
+        <div class="result-label">결과 용량</div>
+        <div class="result-value" id="outSize">–</div>
+        <div class="result-sub" id="outOrig">이미지를 선택하면 바로 계산됩니다</div>
+        <span class="verdict" id="outSave">–</span>
+      </section>
+      <section class="card">
+        <h2>결과 정보</h2>
+        <div class="kv"><span class="k">원본</span><span class="v" id="outSrcInfo">–</span></div>
+        <div class="kv"><span class="k">결과 해상도</span><span class="v" id="outDim">–</span></div>
+        <div class="kv"><span class="k">결과 포맷</span><span class="v" id="outFmt">–</span></div>
+        <div class="kv"><span class="k">적용 품질</span><span class="v" id="outQuality">–</span></div>
+        <div class="kv"><span class="k">용량 변화</span><span class="v" id="outDiff">–</span></div>
+        <div class="kv total"><span class="k">다운로드 파일명</span><span class="v" id="outName" style="font-size:12.5px;max-width:170px;overflow-wrap:anywhere;white-space:normal;text-align:right">–</span></div>
+        <button type="button" id="download" disabled style="margin-top:14px;width:100%;height:44px;border:0;border-radius:10px;background:var(--accent);color:#fff;font-weight:750;font-size:15px;cursor:pointer">결과 다운로드</button>
+        <p class="note mt8" id="dlNote">이미지를 선택하면 다운로드할 수 있습니다.</p>
+      </section>
+    </aside>
+  </div>
+
+  <section class="card mt16">
+    <h2>미리보기</h2>
+    <div class="preview-grid">
+      <div class="pv">
+        <div class="pv-head"><h3>원본</h3><span class="spec" id="prevSrcSpec">–</span></div>
+        <div class="pv-body" style="min-height:180px;align-items:center">
+          <div class="pv-frame" style="display:flex;align-items:center;justify-content:center;min-height:140px"><span class="note" id="prevSrcEmpty">이미지를 선택하세요</span><img id="prevSrc" alt="원본 이미지 미리보기" style="max-width:100%;max-height:320px;border-radius:8px;display:none"></div>
+        </div>
+      </div>
+      <div class="pv">
+        <div class="pv-head"><h3>결과</h3><span class="spec" id="prevOutSpec">–</span></div>
+        <div class="pv-body" style="min-height:180px;align-items:center">
+          <div class="pv-frame" style="display:flex;align-items:center;justify-content:center;min-height:140px"><span class="note" id="prevOutEmpty">손질 결과가 여기에 표시됩니다</span><img id="prevOut" alt="결과 이미지 미리보기" style="max-width:100%;max-height:320px;border-radius:8px;display:none"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <details class="src">
+    <summary>처리 방식 및 개인정보 (확인일 2026-12-30)</summary>
+    <ul>
+      <li>이미지는 브라우저의 File API로 읽고 HTML Canvas에 그려서 <code>canvas.toBlob()</code>으로 다시 인코딩합니다. 네트워크 요청은 전혀 보내지 않으며, 페이지를 닫으면 모든 데이터가 사라집니다.</li>
+      <li>‘목표 용량에 자동 맞추기’는 품질을 5~95% 사이에서 이분 탐색해 목표 용량 이하가 되는 가장 높은 품질을 찾습니다. PNG는 품질 조절이 되지 않으므로 이 버튼을 쓸 때는 WebP나 JPG를 권장합니다.</li>
+      <li>고정 비율 규격(1200×800, 1:1, 3:4)은 원본을 가운데 기준으로 잘라 채우는 중앙 크롭 방식입니다. ‘가로 1200px’ 등은 원본 비율을 유지한 채 축소·확대합니다.</li>
+      <li>GIF의 움직임(애니메이션)은 첫 프레임만 처리됩니다.</li>
+    </ul>
+  </details>
+
+  <div class="related">
+    <a href="../preview/">제목 잘림 미리보기<span>유튜브·블로그 썸네일 확인</span></a>
+    <a href="../margin/">배달·마켓 마진 계산기<span>수수료·배달비 반영 순이익</span></a>
+    <a href="../ipo/">2027 공모주 일정·증거금<span>청약 캘린더·수익 시뮬레이션</span></a>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2027 퀵툴 · 이미지는 브라우저 밖으로 나가지 않습니다</span>
+    <span><a href="../about/">사이트 안내 및 개인정보처리방침</a></span>
+  </div>
+</footer>
+<script src="../assets/common.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>

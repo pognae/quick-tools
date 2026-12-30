@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>전월세 전환·중개보수·취득세 계산기 (2026 기준) | 퀵툴</title>
+  <meta name="description" content="보증금 ↔ 월세 전환(법정 전환율 5.25% vs 대출이자율), 현행 주택 중개보수 상한요율(매매·전세·월세 환산보증금), 주택 취득세·지방교육세·농어촌특별세를 한 화면에서 비교합니다.">
+  <link rel="canonical" href="https://pognae.github.io/quick-tools/rent/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="전월세 전환·중개보수·취득세 비교 시뮬레이터 | 퀵툴">
+  <meta property="og:description" content="법정 전월세 전환율과 대출이자율 비교, 중개보수 상한요율, 취득세를 즉시 계산합니다.">
+  <meta property="og:url" content="https://pognae.github.io/quick-tools/rent/">
+  <meta property="og:locale" content="ko_KR">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="brand-mark">Q</span>퀵툴</a>
+    <nav class="site-nav"><a href="../">← 전체 도구</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="tool-head">
+    <div class="crumb"><a href="../">퀵툴</a> / 전월세 전환·복비·취득세</div>
+    <h1>전월세 전환·복비·취득세 비교 시뮬레이터</h1>
+    <p class="lead">집 계약 전에 확인하는 세 가지를 한 화면에 모았습니다. ① 보증금 ↔ 월세 전환과 대출이자율 비교 ② 주택 중개보수(복비) 상한 ③ 주택 취득세·지방교육세·농어촌특별세. 금액 단위는 만원입니다.</p>
+  </div>
+
+  <section>
+    <h2 style="font-size:19px;font-weight:800;margin:8px 0 12px">① 전월세 전환 · 대출이자율 비교</h2>
+    <div class="layout">
+      <div class="stack">
+        <section class="card">
+          <h2>전환 조건</h2>
+          <div class="field">
+            <label class="field-label">전환 방향</label>
+            <div class="seg" role="radiogroup" aria-label="전환 방향">
+              <label><input type="radio" name="mode" value="toMonthly" checked><span>보증금 줄이고 월세 받기</span></label>
+              <label><input type="radio" name="mode" value="toDeposit"><span>월세 줄이고 보증금 받기</span></label>
+            </div>
+          </div>
+          <div class="field-grid">
+            <div class="field">
+              <label for="baseRate">한국은행 기준금리 <span class="hint">2026.11.26 공시 3.25%</span></label>
+              <div class="unit-input"><input type="number" id="baseRate" min="0" max="10" step="0.05" value="3.25" inputmode="decimal"><span>%</span></div>
+            </div>
+            <div class="field">
+              <label for="rate">적용 전환율 <span class="hint" id="capHint">법정 상한 5.25%</span></label>
+              <div class="row">
+                <input type="range" id="rateR" min="1" max="10" step="0.05" aria-label="전환율 슬라이더">
+                <div class="unit-input num-input"><input type="number" id="rate" min="0" max="20" step="0.05" inputmode="decimal"><span>%</span></div>
+              </div>
+            </div>
+            <div class="field">
+              <label for="deposit">현재 보증금(전세금)</label>
+              <div class="row">
+                <input type="range" id="depositR" min="1000" max="150000" step="500" aria-label="보증금 슬라이더">
+                <div class="unit-input num-input"><input type="number" id="deposit" min="0" step="100" inputmode="numeric"><span>만원</span></div>
+              </div>
+            </div>
+            <div class="field" id="keepRow">
+              <label for="keep">바꾼 뒤 남길 보증금</label>
+              <div class="row">
+                <input type="range" id="keepR" min="0" max="150000" step="500" aria-label="남길 보증금 슬라이더">
+                <div class="unit-input num-input"><input type="number" id="keep" min="0" step="100" inputmode="numeric"><span>만원</span></div>
+              </div>
+            </div>
+            <div class="field" id="rentRow" hidden>
+              <label for="rent">현재 월세</label>
+              <div class="row">
+                <input type="range" id="rentR" min="0" max="500" step="5" aria-label="월세 슬라이더">
+                <div class="unit-input num-input"><input type="number" id="rent" min="0" step="1" inputmode="numeric"><span>만원</span></div>
+              </div>
+            </div>
+            <div class="field">
+              <label for="loanRate">전세대출 이자율 <span class="hint">비교용</span></label>
+              <div class="row">
+                <input type="range" id="loanRateR" min="0" max="10" step="0.05" aria-label="대출이자율 슬라이더">
+                <div class="unit-input num-input"><input type="number" id="loanRate" min="0" max="20" step="0.05" inputmode="decimal"><span>%</span></div>
+              </div>
+            </div>
+          </div>
+          <p class="note mt12">법정 상한 = 연 10%와 ‘한국은행 기준금리 + 연 2%’ 중 낮은 비율(주택임대차보호법 제7조의2·시행령 제9조). 전환율은 보증금 전체가 아니라 <strong>월세로 바꾸는 금액</strong>에만 곱합니다.</p>
+        </section>
+      </div>
+      <aside class="stack sticky">
+        <section class="card result-hero">
+          <div class="result-label" id="rent1Label">법정 상한 기준 월세</div>
+          <div class="result-value" id="outRent">–</div>
+          <div class="result-sub" id="outRentSub">–</div>
+          <span class="verdict" id="outRentVerdict">–</span>
+        </section>
+        <section class="card">
+          <h2>계산 내역</h2>
+          <div class="kv"><span class="k">전환 대상 금액</span><span class="v" id="outConvert">–</span></div>
+          <div class="kv"><span class="k">법정 전환율 상한</span><span class="v" id="outCap">–</span></div>
+          <div class="kv"><span class="k">법정 상한 월세</span><span class="v" id="outCapRent">–</span></div>
+          <div class="kv"><span class="k">적용 전환율 월 환산</span><span class="v" id="outRateMonthly">–</span></div>
+          <div class="kv"><span class="k">전세대출 월 이자<small>전환 대상 금액을 대출받았을 때</small></span><span class="v" id="outLoanMonthly">–</span></div>
+          <div class="kv total"><span class="k">월 차이 <small>대출이자 − 월세</small></span><span class="v" id="outDiff">–</span></div>
+        </section>
+      </aside>
+    </div>
+  </section>
+
+  <section style="margin-top:36px">
+    <h2 style="font-size:19px;font-weight:800;margin:8px 0 12px">② 주택 중개보수(복비) 상한 계산</h2>
+    <div class="layout">
+      <div class="stack">
+        <section class="card">
+          <h2>거래 조건</h2>
+          <div class="field">
+            <label class="field-label">거래 유형</label>
+            <div class="seg" role="radiogroup" aria-label="거래 유형">
+              <label><input type="radio" name="deal" value="sale" checked><span>매매·교환</span></label>
+              <label><input type="radio" name="deal" value="jeonse"><span>전세</span></label>
+              <label><input type="radio" name="deal" value="monthly"><span>월세</span></label>
+            </div>
+          </div>
+          <div class="field-grid">
+            <div class="field" id="amountRow">
+              <label for="dealAmount" id="dealAmountLbl">매매가</label>
+              <div class="row">
+                <input type="range" id="dealAmountR" min="1000" max="300000" step="500" aria-label="거래 금액 슬라이더">
+                <div class="unit-input num-input"><input type="number" id="dealAmount" min="0" step="100" inputmode="numeric"><span>만원</span></div>
+              </div>
+            </div>
+            <div class="field" id="mDepositRow" hidden>
+              <label for="mDeposit">월세 보증금</label>
+              <div class="row">
+                <input type="range" id="mDepositR" min="0" max="100000" step="500" aria-label="월세 보증금 슬라이더">
+                <div class="unit-input num-input"><input type="number" id="mDeposit" min="0" step="100" inputmode="numeric"><span>만원</span></div>
+              </div>
+            </div>
+            <div class="field" id="mRentRow" hidden>
+              <label for="mRent">월세</label>
+              <div class="row">
+                <input type="range" id="mRentR" min="0" max="1000" step="5" aria-label="월세 슬라이더">
+                <div class="unit-input num-input"><input type="number" id="mRent" min="0" step="1" inputmode="numeric"><span>만원</span></div>
+              </div>
+            </div>
+            <div class="field">
+              <label for="brokerVat">중개사 과세 유형</label>
+              <select id="brokerVat">
+                <option value="0.1">일반과세 (+10%)</option>
+                <option value="0.04">간이과세 (약 +4%)</option>
+                <option value="0">부가세 없음</option>
+              </select>
+            </div>
+          </div>
+          <p class="note mt12">월세는 <strong>보증금 + 월세 × 100</strong>으로 환산하고, 그 합이 5,000만원 미만이면 <strong>보증금 + 월세 × 70</strong>으로 다시 계산합니다(공인중개사법 시행규칙 제20조 제5항).</p>
+        </section>
+        <section class="card">
+          <h2>적용 상한요율표</h2>
+          <div class="table-wrap">
+            <table class="data" id="brokerTable">
+              <thead><tr><th>거래금액</th><th class="r">상한요율</th><th class="r">한도액</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+      <aside class="stack sticky">
+        <section class="card result-hero">
+          <div class="result-label">중개보수 상한 (한쪽 의뢰인)</div>
+          <div class="result-value" id="outBroker">–</div>
+          <div class="result-sub" id="outBrokerSub">–</div>
+          <span class="verdict" id="outBrokerVerdict">–</span>
+        </section>
+        <section class="card">
+          <h2>계산 내역</h2>
+          <div class="kv"><span class="k">거래금액(환산보증금)</span><span class="v" id="outDealAmount">–</span></div>
+          <div class="kv"><span class="k">적용 구간 · 상한요율</span><span class="v" id="outBrokerRate">–</span></div>
+          <div class="kv"><span class="k">중개보수 (부가세 별도)</span><span class="v" id="outBrokerNet">–</span></div>
+          <div class="kv"><span class="k">부가세</span><span class="v" id="outBrokerVat">–</span></div>
+          <div class="kv"><span class="k">총 지급액 (한쪽)</span><span class="v" id="outBrokerTotal">–</span></div>
+          <div class="kv total"><span class="k">양쪽 각각 부담 시 합계<small>매매는 매도인·매수인, 임대차는 임대인·임차인</small></span><span class="v" id="outBrokerBoth">–</span></div>
+        </section>
+      </aside>
+    </div>
+  </section>
+
+  <section style="margin-top:36px">
+    <h2 style="font-size:19px;font-weight:800;margin:8px 0 12px">③ 주택 취득세 계산</h2>
+    <div class="layout">
+      <div class="stack">
+        <section class="card">
+          <h2>취득 조건</h2>
+          <div class="field">
+            <label for="acqPrice">취득가액(실거래가)</label>
+            <div class="row">
+              <input type="range" id="acqPriceR" min="10000" max="300000" step="1000" aria-label="취득가액 슬라이더">
+              <div class="unit-input num-input"><input type="number" id="acqPrice" min="0" step="500" inputmode="numeric"><span>만원</span></div>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label">취득 후 세대 주택 수</label>
+            <div class="seg" role="radiogroup" aria-label="주택 수">
+              <label><input type="radio" name="homes" value="1" checked><span>1주택</span></label>
+              <label><input type="radio" name="homes" value="2"><span>2주택</span></label>
+              <label><input type="radio" name="homes" value="3"><span>3주택</span></label>
+              <label><input type="radio" name="homes" value="4"><span>4주택 이상</span></label>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label">조건</label>
+            <div style="display:flex;flex-direction:column;gap:8px;font-size:13.5px;color:var(--ink-2)">
+              <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="adjust" style="width:16px;height:16px;accent-color:var(--accent)"> 조정대상지역 (2·3주택 중과 여부)</label>
+              <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="over85" style="width:16px;height:16px;accent-color:var(--accent)"> 전용면적 85㎡ 초과 (농어촌특별세 대상)</label>
+              <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="first" style="width:16px;height:16px;accent-color:var(--accent)"> 생애최초 취득 (무주택 세대·12억원 이하, 최대 200만원 감면)</label>
+            </div>
+          </div>
+          <p class="note">1주택(및 비조정지역 2주택) 표준세율: 6억원 이하 1% / 6억 초과~9억 이하 (취득가액[억] × 2 ÷ 3 − 3)% / 9억원 초과 3%. 2주택 조정대상지역 8%, 3주택 조정 12%·비조정 8%, 4주택 이상 12%. 지방교육세는 표준세율 구간에서 취득세의 10%, 8%·12% 중과에서는 과세표준의 0.4%입니다.</p>
+        </section>
+      </div>
+      <aside class="stack sticky">
+        <section class="card result-hero">
+          <div class="result-label">취득세 합계 (지방교육세·농특세 포함)</div>
+          <div class="result-value" id="outAcq">–</div>
+          <div class="result-sub" id="outAcqSub">–</div>
+          <span class="verdict" id="outAcqVerdict">–</span>
+        </section>
+        <section class="card">
+          <h2>계산 내역</h2>
+          <div class="kv"><span class="k">적용 취득세율</span><span class="v" id="outAcqRate">–</span></div>
+          <div class="kv"><span class="k">취득세 (감면 전)</span><span class="v" id="outAcqTax">–</span></div>
+          <div class="kv"><span class="k">생애최초 감면</span><span class="v" id="outAcqCut">–</span></div>
+          <div class="kv"><span class="k">지방교육세</span><span class="v" id="outEdu">–</span></div>
+          <div class="kv"><span class="k">농어촌특별세</span><span class="v" id="outRural">–</span></div>
+          <div class="kv total"><span class="k">최종 납부 합계</span><span class="v" id="outAcqFinal">–</span></div>
+        </section>
+      </aside>
+    </div>
+  </section>
+
+  <details class="src">
+    <summary>기준 및 출처 (확인일 2026-12-30)</summary>
+    <ul>
+      <li><strong>전월세 전환</strong>: 주택임대차보호법 제7조의2, 같은 법 시행령 제9조(연 10% 또는 기준금리 + 연 2% 중 낮은 비율). 한국은행 기준금리 2026.11.26 공시 연 3.25% → 법정 전환율 상한 연 5.25%. 기준금리는 2027.1.14 통화정책방향 결정회의에서 바뀔 수 있습니다.</li>
+      <li><strong>중개보수</strong>: 공인중개사법 시행규칙 제20조·별표 1(2021.10.19 신설, 2026.8.28 개정에서도 요율 유지). 상한요율은 한쪽 의뢰인에게 받을 수 있는 최대치(부가세 별도)이며, 실제 금액은 협의로 정합니다.</li>
+      <li><strong>취득세</strong>: 지방세법 제11조(주택 유상취득 세율), 제13조의2(다주택 중과), 제151조(지방교육세), 농어촌특별세법 제4조·제5조. 생애최초 감면은 지방세특례제한법 제36조의3(2028.12.31까지 취득분). 실제 세액은 위택스·관할 지자체 조례와 감면 요건에 따라 달라질 수 있습니다.</li>
+    </ul>
+  </details>
+
+  <div class="related">
+    <a href="../margin/">배달·마켓 마진 계산기<span>수수료·배달비·부가세 반영 순이익</span></a>
+    <a href="../salary/">2027 연봉 실수령액<span>4대보험·소득세·실업급여·퇴직금</span></a>
+    <a href="../loan/">대출 갈아타기 손익분기<span>중도상환수수료 회수 개월</span></a>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2027 퀵툴 · 참고용 추정치이며 계약·신고의 최종 판단은 공식 기관 확인 필요</span>
+    <span><a href="../about/">사이트 안내 및 개인정보처리방침</a></span>
+  </div>
+</footer>
+<script src="../assets/common.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>

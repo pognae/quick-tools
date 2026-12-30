@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2027년 1월 공모주 일정 · 균등배정 증거금 계산기 | 퀵툴</title>
+  <meta name="description" content="2027년 1월 공모주 청약 8종목(BNK스팩4호·제이앤티지·태석광학·이나인페이·씨아이에스케미칼·비앤비코리아·범한메카텍·피지티) 일정, 증권사 필터, 공모가·최소수량·증거금률 기준 필요 증거금과 상장일 수익 시뮬레이터.">
+  <link rel="canonical" href="https://pognae.github.io/quick-tools/ipo/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="2027 공모주 일정 · 균등배정 증거금 계산기 | 퀵툴">
+  <meta property="og:description" content="2027년 1월 공모주 8종목 청약 일정과 필요 증거금·상장일 수익 시뮬레이션.">
+  <meta property="og:url" content="https://pognae.github.io/quick-tools/ipo/">
+  <meta property="og:locale" content="ko_KR">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="brand-mark">Q</span>퀵툴</a>
+    <nav class="site-nav"><a href="../">← 전체 도구</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="tool-head">
+    <div class="crumb"><a href="../">퀵툴</a> / 2027 공모주 일정·증거금</div>
+    <h1>2027 공모주 일정 · 균등배정 증거금 계산기</h1>
+    <p class="lead">2027년 1월 공모주 청약 8종목(스팩 1곳 포함) 일정과 주관사, 희망 공모가, 최소 청약 수량을 정리했습니다. 보유 증권사를 체크해 청약 가능한 종목만 골라 보고, 필요 증거금과 상장일 수익을 시뮬레이션해 보세요.</p>
+    <p class="note mt8" style="display:inline-block;background:var(--bg-soft);border:1px solid var(--line);padding:6px 10px;border-radius:8px;margin-top:10px">기준일 2026-12-30 · 금융감독원 DART 증권신고서·정정신고서와 38커뮤니케이션 공개 일정 확인 · 확정 공모가·상장일은 수요예측 후 공시 · 투자 권유가 아닌 참고용 정보</p>
+  </div>
+
+  <section class="card">
+    <h2>보유 증권사 필터</h2>
+    <div id="brokerFilter" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+    <div class="row mt12" style="flex-wrap:wrap">
+      <button type="button" id="brokerAll" style="height:34px;padding:0 12px;border:1px solid var(--line-strong);border-radius:8px;background:#fff;cursor:pointer;font-weight:650;font-size:13px">전체 선택</button>
+      <button type="button" id="brokerNone" style="height:34px;padding:0 12px;border:1px solid var(--line-strong);border-radius:8px;background:#fff;cursor:pointer;font-weight:650;font-size:13px">전체 해제</button>
+      <span class="note" id="brokerStatus">모든 종목을 표시합니다</span>
+    </div>
+  </section>
+
+  <section class="card mt16">
+    <h2>2027년 1월 공모주 청약 일정 <span class="badge" id="ipoCount">8종목</span></h2>
+    <div class="table-wrap">
+      <table class="data" id="ipoTable">
+        <thead>
+          <tr>
+            <th>종목</th><th>청약일</th><th class="r">희망 공모가</th><th class="r">최소 수량</th><th class="r">증거금률</th>
+            <th class="r">최소 증거금</th><th>주관사</th><th>환불일</th><th>상장일</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="note mt12">최소 증거금은 희망 공모가 상단·일반청약 증거금률 50% 기준이며 청약수수료는 별도입니다. 종목 행을 누르면 아래 계산기에 자동으로 들어갑니다. 같은 날 청약이 겹치는 날: 1/19(태석광학·이나인페이), 1/21~22(씨아이에스케미칼·비앤비코리아), 1/26(범한메카텍·피지티).</p>
+  </section>
+
+  <div class="layout" style="margin-top:16px">
+    <div class="stack">
+      <section class="card">
+        <h2>증거금·수익 계산 조건</h2>
+        <div class="field">
+          <label for="stock">종목</label>
+          <select id="stock"></select>
+        </div>
+        <div class="field-grid">
+          <div class="field">
+            <label for="price">공모가 <span class="hint" id="priceHint">희망 공모가 상단</span></label>
+            <div class="row">
+              <input type="range" id="priceR" min="1000" max="100000" step="100" aria-label="공모가 슬라이더">
+              <div class="unit-input num-input"><input type="number" id="price" min="0" max="1000000" step="100" inputmode="numeric"><span>원</span></div>
+            </div>
+          </div>
+          <div class="field">
+            <label for="minQty">최소 청약 수량</label>
+            <div class="unit-input"><input type="number" id="minQty" min="1" max="10000" step="1" inputmode="numeric"><span>주</span></div>
+          </div>
+          <div class="field">
+            <label class="field-label">증거금률</label>
+            <div class="seg" role="radiogroup" aria-label="증거금률">
+              <label><input type="radio" name="rate" value="50" checked><span>50% (일반)</span></label>
+              <label><input type="radio" name="rate" value="100"><span>100% (스팩 등)</span></label>
+            </div>
+          </div>
+          <div class="field">
+            <label for="fee">청약수수료 <span class="hint">증권사별 0~5,000원</span></label>
+            <div class="unit-input"><input type="number" id="fee" min="0" max="100000" step="500" inputmode="numeric"><span>원</span></div>
+          </div>
+          <div class="field">
+            <label for="qty">신청 주식수</label>
+            <div class="row">
+              <input type="range" id="qtyR" min="0" max="1000" step="10" aria-label="신청 주식수 슬라이더">
+              <div class="unit-input num-input"><input type="number" id="qty" min="0" max="1000000" step="1" inputmode="numeric"><span>주</span></div>
+            </div>
+            <div class="row mt8" style="gap:6px;flex-wrap:wrap">
+              <button type="button" class="qbtn" data-mult="1" style="height:30px;padding:0 10px;border:1px solid var(--line-strong);border-radius:7px;background:#fff;cursor:pointer;font-size:12.5px;font-weight:650">최소 수량</button>
+              <button type="button" class="qbtn" data-mult="2" style="height:30px;padding:0 10px;border:1px solid var(--line-strong);border-radius:7px;background:#fff;cursor:pointer;font-size:12.5px;font-weight:650">×2</button>
+              <button type="button" class="qbtn" data-mult="5" style="height:30px;padding:0 10px;border:1px solid var(--line-strong);border-radius:7px;background:#fff;cursor:pointer;font-size:12.5px;font-weight:650">×5</button>
+              <button type="button" class="qbtn" data-mult="0" style="height:30px;padding:0 10px;border:1px solid var(--line-strong);border-radius:7px;background:#fff;cursor:pointer;font-size:12.5px;font-weight:650">예산 최대</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="budget">증거금 예산</label>
+            <div class="row">
+              <input type="range" id="budgetR" min="10" max="2000" step="10" aria-label="증거금 예산 슬라이더">
+              <div class="unit-input num-input"><input type="number" id="budget" min="0" step="10" inputmode="numeric"><span>만원</span></div>
+            </div>
+          </div>
+          <div class="field">
+            <label for="gain">상장일 주가 <span class="hint">공모가 대비</span></label>
+            <div class="row">
+              <input type="range" id="gainR" min="-50" max="300" step="5" aria-label="상장일 상승률 슬라이더">
+              <div class="unit-input num-input"><input type="number" id="gain" min="-100" max="1000" step="5" inputmode="numeric"><span>%</span></div>
+            </div>
+          </div>
+          <div class="field">
+            <label for="alloc">예상 배정 주식수 <span class="hint">균등배정 최소 1주 가정</span></label>
+            <div class="row">
+              <input type="range" id="allocR" min="1" max="50" step="1" aria-label="예상 배정 주식수 슬라이더">
+              <div class="unit-input num-input"><input type="number" id="alloc" min="0" max="100000" step="1" inputmode="numeric"><span>주</span></div>
+            </div>
+          </div>
+        </div>
+        <p class="note mt12">균등배정은 최소 청약 수량 이상 청약하면 균등 물량을 배정하는 방식으로, 경쟁이 몰리면 1주만 받을 수 있습니다. 비례배정은 유상증자 잔여 물량이 있을 때 신청 증거금에 비례해 배정됩니다. 실제 배정은 청약자 수에 따라 달라집니다.</p>
+      </section>
+    </div>
+
+    <aside class="stack sticky">
+      <section class="card result-hero">
+        <div class="result-label">필요 증거금 (신청 기준)</div>
+        <div class="result-value" id="outDeposit">–</div>
+        <div class="result-sub" id="outDepositSub">–</div>
+        <span class="verdict" id="outDepositVerdict">–</span>
+      </section>
+      <section class="card">
+        <h2>증거금 계산</h2>
+        <div class="kv"><span class="k">최소 증거금 <small id="outMinLbl">최소 수량 기준</small></span><span class="v" id="outMin">–</span></div>
+        <div class="kv"><span class="k">청약수수료</span><span class="v" id="outFee">–</span></div>
+        <div class="kv"><span class="k">예산 내 최대 신청 주식수<small>최소 수량 배수로 내림</small></span><span class="v" id="outMaxQty">–</span></div>
+        <div class="kv"><span class="k">최대 신청 시 증거금</span><span class="v" id="outMaxDeposit">–</span></div>
+        <div class="kv total"><span class="k">예산 잔액</span><span class="v" id="outBudgetLeft">–</span></div>
+      </section>
+      <section class="card">
+        <h2>상장일 수익 시뮬레이션</h2>
+        <div class="kv"><span class="k">예상 매도가 <small id="outSellLbl">공모가 +50%</small></span><span class="v" id="outSellPrice">–</span></div>
+        <div class="kv"><span class="k">배정 주식 평가액</span><span class="v" id="outAllocValue">–</span></div>
+        <div class="kv"><span class="k">예상 차익</span><span class="v" id="outProfit">–</span></div>
+        <div class="kv total"><span class="k">증거금 대비 수익률<small>차익 ÷ 필요 증거금</small></span><span class="v" id="outRoi">–</span></div>
+      </section>
+    </aside>
+  </div>
+
+  <details class="src">
+    <summary>기준 및 출처 (확인일 2026-12-30)</summary>
+    <ul>
+      <li>금융감독원 전자공시시스템(DART) 증권신고서·기재정정 신고서와 38커뮤니케이션 공개 일정(2026-12-30 조회) 기준. 2027년 1월 청약은 8종목(스팩 1 + 일반 7)이며, 1월 상장 예정 종목은 아직 없습니다(씨아이에스케미칼은 2027.2.3 상장 예정).</li>
+      <li><strong>BNK스팩4호</strong>(비엔케이제4호기업인수목적): 1/11~12 · 2,000원 고정 · 10주 · 스팩(증거금률 100%) · BNK투자증권 · 환불 1/14</li>
+      <li><strong>제이앤티지</strong>: 1/13~14 · 21,000~26,000원 · 10주 · 대신증권(대표)·NH투자증권 · 환불 1/18</li>
+      <li><strong>태석광학</strong>: 1/18~19 · 17,500~20,200원 · 20주 · 신한투자증권·대신증권 · 환불 1/21</li>
+      <li><strong>이나인페이</strong>: 1/19~20 · 7,500~10,500원 · 20주 · 한국투자증권 · 환불 1/22</li>
+      <li><strong>씨아이에스케미칼</strong>: 1/21~22 · 5,000~6,000원 · 10주 · KB증권 · 환불 1/26 · 상장 예정 2027.2.3</li>
+      <li><strong>비앤비코리아</strong>: 1/21~22 · 60,000~70,000원 · 20주 · 미래에셋증권 · 환불 1/26</li>
+      <li><strong>범한메카텍</strong>(구 두산메카텍): 1/25~26 · 22,800~28,000원 · 10주(BNK투자 50주) · NH투자증권·유진투자증권 공동대표, BNK투자증권 인수 · 환불 1/28</li>
+      <li><strong>피지티</strong>: 1/26~27 · 15,000~18,000원 · 한국투자증권 20주 / 유안타증권 10주 · 한국투자증권 대표, 유안타증권 인수 · 환불 1/29</li>
+      <li>희망 공모가는 확정 공모가가 아니며, 수요예측 후 발행조건확정 정정신고서로 확정됩니다. 증거금률·최소 청약 수량·청약수수료는 증권사 공고에 따라 다를 수 있습니다.</li>
+    </ul>
+  </details>
+
+  <div class="related">
+    <a href="../holiday/">2027 황금연휴 연차 배치<span>공휴일 24일 · 최장 연휴 조합</span></a>
+    <a href="../salary/">2027 연봉 실수령액<span>4대보험·소득세·실업급여·퇴직금</span></a>
+    <a href="../loan/">대출 갈아타기 손익분기<span>월 절감액·손익분기 개월</span></a>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2027 퀵툴 · 참고용 정보이며 투자 권유가 아닙니다. 청약 전 DART·주관사 공지 확인</span>
+    <span><a href="../about/">사이트 안내 및 개인정보처리방침</a></span>
+  </div>
+</footer>
+<script src="../assets/common.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
