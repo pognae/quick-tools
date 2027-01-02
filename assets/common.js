@@ -97,6 +97,19 @@
     $$(sel, root).forEach(function (el) { el.addEventListener(ev, fn); });
   }
 
+  // Postype funnel CTA: GA4 click event (tool, url)
+  document.addEventListener('click', function (ev) {
+    var t = ev.target;
+    var a = t && t.closest ? t.closest('a[data-funnel]') : null;
+    if (!a) return;
+    if (typeof global.gtag === 'function') {
+      global.gtag('event', 'postype_cta_click', {
+        tool: a.getAttribute('data-tool') || '',
+        url: a.getAttribute('href') || ''
+      });
+    }
+  });
+
   global.QT = {
     $: $, $$: $$, clamp: clamp, toNum: toNum, fmtInt: fmtInt, won: won, shortWon: shortWon, pct: pct,
     bindPair: bindPair, rawNum: rawNum, radioValue: radioValue, onAll: onAll

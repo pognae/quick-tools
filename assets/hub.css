@@ -234,6 +234,10 @@
 .guide-item h3 { font-size: 14.5px; font-weight: 750; letter-spacing: -0.01em; }
 .guide-item p { margin-top: 6px; font-size: 13px; line-height: 1.6; color: var(--muted); }
 .guide-note { margin-top: 18px; font-size: 13px; color: var(--muted); line-height: 1.6; }
+.funnel-strip { padding: 16px 0 0; }
+.funnel-strip p { margin: 0; font-size: 13px; color: var(--muted); }
+.funnel-strip a { color: var(--ink); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.funnel-strip a:hover { color: var(--accent); }
 .guide-note a { font-weight: 650; }
 
 /* ---------- FAQ ---------- */

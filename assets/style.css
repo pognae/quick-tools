@@ -261,6 +261,15 @@ button.cal-cell:focus-visible { outline: 2px solid var(--accent); outline-offset
 .dropzone input { display: none; }
 .file-meta { font-size: 12px; color: var(--muted); margin-top: 6px; }
 
+/* Postype funnel CTA */
+.funnel { margin-top: 22px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--bg-soft); padding: 14px 16px; }
+.funnel-label { margin: 0 0 7px; font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: 0.01em; }
+.funnel-link { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; color: var(--ink); font-size: 14.5px; font-weight: 650; }
+.funnel-link:hover { text-decoration: none; }
+.funnel-link:hover .funnel-title { text-decoration: underline; text-underline-offset: 3px; }
+.funnel-title { min-width: 0; }
+.funnel-meta { flex: 0 0 auto; font-size: 12.5px; font-weight: 500; color: var(--muted); white-space: nowrap; }
+
 /* misc */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 [hidden] { display: none !important; }
