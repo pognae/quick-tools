@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8RHZYSE5F2"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-8RHZYSE5F2');
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>실업급여 계산기 — 2027 1일 구직급여·소정급여일수·총 예상액 | 퀵툴</title>
+  <meta name="description" content="만 나이와 고용보험 가입기간, 퇴사 전 평균임금으로 2027년 실업급여 1일 구직급여(하한 68,480원·상한 68,100원 기준)와 소정급여일수, 총 예상 수령액을 계산합니다.">
+  <link rel="canonical" href="https://quicktools-kr.vercel.app/unemployment/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="실업급여 계산기 — 1일 구직급여·소정급여일수 | 퀵툴">
+  <meta property="og:description" content="2027년 최저임금 기준 하한액과 소정급여일수로 실업급여 총 예상액을 계산합니다.">
+  <meta property="og:url" content="https://quicktools-kr.vercel.app/unemployment/">
+  <meta property="og:locale" content="ko_KR">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="brand-mark">Q</span>퀵툴</a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="../#tools">전체 도구</a>
+      <a href="../#faq">FAQ</a>
+      <a href="../about/">사이트 안내</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="tool-head">
+    <div class="crumb"><a href="../">퀵툴</a> / 실업급여 계산기</div>
+    <h1>실업급여(구직급여) 계산기</h1>
+    <p class="lead">만 나이와 고용보험 피보험기간, 퇴사 전 평균임금을 넣으면 1일 구직급여, 소정급여일수, 총 예상 수령액을 계산합니다. 2027년 최저임금 기준 하한액을 반영했습니다.</p>
+  </div>
+
+  <div class="layout">
+    <div class="stack">
+      <section class="card">
+        <h2>수급 조건</h2>
+        <div class="field">
+          <label class="field-label" id="ageLbl">만 나이</label>
+          <div class="seg" role="radiogroup" aria-labelledby="ageLbl">
+            <label><input type="radio" name="uage" value="u50" checked><span>50세 미만</span></label>
+            <label><input type="radio" name="uage" value="o50"><span>50세 이상</span></label>
+          </div>
+        </div>
+        <div class="field">
+          <label for="uinsured">고용보험 피보험기간 <span class="hint">퇴사 전 가입기간</span></label>
+          <select id="uinsured">
+            <option value="0">1년 미만</option>
+            <option value="1">1년 이상 ~ 3년 미만</option>
+            <option value="2">3년 이상 ~ 5년 미만</option>
+            <option value="3" selected>5년 이상 ~ 10년 미만</option>
+            <option value="4">10년 이상</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="umonthly">퇴사 전 3개월 월 평균 급여 <span class="hint">세전</span></label>
+          <div class="unit-input"><input type="number" id="umonthly" value="4000000" min="0" step="100000" inputmode="numeric"><span>원</span></div>
+        </div>
+        <p class="note">1일 기초일액은 퇴사 전 3개월 임금총액 ÷ 3개월 일수입니다. 이 계산기는 월 평균 급여 × 12 ÷ 365로 단순 환산하며, 상여금·비과세 식대는 제외하는 것이 실제 기준에 가깝습니다.</p>
+      </section>
+
+      <section class="card">
+        <h2>소정급여일수 표 <span class="badge">고용보험법 별표 1</span></h2>
+        <div class="table-wrap">
+          <table class="data" id="daysTable">
+            <thead><tr><th>피보험기간</th><th class="r">50세 미만</th><th class="r">50세 이상</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="note mt12">실제 수급자격은 이직일 이전 18개월간 피보험 단위기간 180일 이상 등 요건과 고용센터 심사로 정해집니다. 피보험기간이 짧아도 요건을 채우지 못하면 지급되지 않습니다.</p>
+      </section>
+
+      <section class="card flat">
+        <h2>신청 전에 확인하세요</h2>
+        <ul style="margin:0;padding-left:18px;font-size:14px;color:var(--ink-2);line-height:1.8">
+          <li>실업급여는 퇴사 다음 날부터 12개월 안에 수급자격을 신청해야 합니다.</li>
+          <li>수급자격 인정 후 대기기간 7일 동안은 급여가 지급되지 않습니다.</li>
+          <li>자발적 퇴사는 원칙적으로 수급이 제한되며, 임금 체불·최저임금 미달·직장 내 괴롭힘·건강 악화 등 정당한 사유가 인정되면 받을 수 있습니다.</li>
+          <li>실업인정(재취업활동 4주마다 1회 이상)을 해야 소정급여일수만큼 지급됩니다.</li>
+          <li>퇴사 사유가 회사와 다르게 처리되면 수급에 영향이 있으니 퇴직증명서·이직확인서 내용을 확인하세요.</li>
+        </ul>
+        <p class="mt12"><a class="link-arrow" href="../resignation/">사직서·사직사유 복붙 모음 →</a></p>
+      </section>
+    </div>
+
+    <aside class="stack sticky">
+      <section class="card result-hero">
+        <div class="result-label">1일 구직급여</div>
+        <div class="result-value" id="outDay">–</div>
+        <div class="result-sub" id="outDayNote">–</div>
+      </section>
+      <section class="card">
+        <h2>예상 수령액</h2>
+        <div class="kv"><span class="k">1일 기초일액 <small>월 평균급여 × 12 ÷ 365</small></span><span class="v" id="outBase">–</span></div>
+        <div class="kv"><span class="k">기초일액의 60%</span><span class="v" id="outRaw">–</span></div>
+        <div class="kv"><span class="k">하한액 <small>2027 최저임금 10,700원 × 8시간 × 80%</small></span><span class="v" id="outFloor">–</span></div>
+        <div class="kv"><span class="k">상한액 <small>2026년 기준 · 2027년 확정 전</small></span><span class="v" id="outCap">–</span></div>
+        <div class="kv"><span class="k">소정급여일수</span><span class="v" id="outDays">–</span></div>
+        <div class="kv"><span class="k">월 환산 (30일)</span><span class="v" id="outMonth">–</span></div>
+        <div class="kv total"><span class="k">총 예상 수령액</span><span class="v" id="outTotal">–</span></div>
+        <p class="note mt12" id="capNote"></p>
+      </section>
+    </aside>
+  </div>
+
+  <details class="src">
+    <summary>기준 및 출처 (확인일 2026-12-30 · 2027-01-02 갱신)</summary>
+    <ul>
+      <li><strong>1일 구직급여</strong>: 고용보험법 제45조·제46조 — 기초일액의 60%. 다만 1일 상한액(시행령 제68조)과 하한액(같은 법 시행령 별표) 중 적용되는 금액을 넘거나 밑돌 수 없습니다.</li>
+      <li><strong>하한액 68,480원</strong>: 2027년 최저임금 10,700원(월 2,236,300원) × 8시간 × 80%. 고용노동부 고시 기준.</li>
+      <li><strong>상한액 68,100원</strong>: 2026년 기준 기초일액 상한 113,500원의 60%. 2027년 상한액은 하한액과의 역전을 해소하기 위한 고용보험법 시행령 개정이 추진 중이라 아직 확정되지 않았습니다. 확정 전까지는 2026년 기준 상한액을 표시합니다.</li>
+      <li><strong>역전 처리</strong>: 2027년에는 하한액(68,480원)이 2026년 기준 상한액(68,100원)보다 커, 기초일액의 60%가 68,100원을 넘어도 하한액 68,480원이 적용됩니다. 상한액이 개정·고시되면 이 계산기도 갱신합니다.</li>
+      <li><strong>소정급여일수</strong>: 고용보험법 별표 1 — 연령(50세 기준)과 피보험기간에 따라 120일~270일.</li>
+      <li><strong>한계</strong>: 실제 지급액은 퇴사 전 3개월 실제 임금총액과 일수, 피보험 단위기간, 고용센터 심사에 따라 달라지는 참고용 추정치입니다.</li>
+    </ul>
+  </details>
+
+  <div class="related">
+    <a href="../severance/">퇴직금·연차수당 계산기<span>평균임금·예상 퇴직금·잔여 연차수당</span></a>
+    <a href="../salary-table/">2027 연봉 실수령액표<span>연봉별 월 실수령액 한눈에</span></a>
+    <a href="../resignation/">사직서·사직사유 복붙 모음<span>상황별 20종 · 수급 자격 유의사항</span></a>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2027 퀵툴 · 참고용 추정치이며 실제 수급 자격과 지급액은 고용센터 심사로 결정됩니다.</span>
+    <span><a href="../">전체 도구</a> · <a href="../about/">사이트 안내 및 개인정보처리방침</a></span>
+  </div>
+</footer>
+<script src="../assets/common.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>

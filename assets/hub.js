@@ -109,7 +109,7 @@
   var chips = $$('.chip[data-q]');
   var state = { q: '', cat: 'all' };
 
-  var CAT_LABEL = { work: '직장·세금', estate: '부동산·대출', sell: '판매·투자', creator: '크리에이터·유틸' };
+  var CAT_LABEL = { work: '직장·세금', estate: '부동산·대출', sell: '판매·투자', creator: '크리에이터·유틸', doc: '문서·복붙' };
 
   function norm(s) { return String(s == null ? '' : s).toLowerCase().replace(/\s+/g, ' ').trim(); }
   function toks(q) { return norm(q).split(' ').filter(Boolean); }

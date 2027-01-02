@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8RHZYSE5F2"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-8RHZYSE5F2');
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>퇴직금·연차수당 계산기 — 평균임금·예상 퇴직금·잔여 연차수당 | 퀵툴</title>
+  <meta name="description" content="입사일·퇴사일과 최근 3개월 급여, 상여금·연차수당을 넣으면 1일 평균임금과 예상 퇴직금을 계산합니다. 통상임금 기준 잔여 연차수당도 함께 계산하며 모든 입력은 브라우저 안에서만 처리됩니다.">
+  <link rel="canonical" href="https://quicktools-kr.vercel.app/severance/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="퇴직금·연차수당 계산기 | 퀵툴">
+  <meta property="og:description" content="평균임금·예상 퇴직금과 통상임금 기준 잔여 연차수당을 즉시 계산합니다.">
+  <meta property="og:url" content="https://quicktools-kr.vercel.app/severance/">
+  <meta property="og:locale" content="ko_KR">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="brand-mark">Q</span>퀵툴</a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="../#tools">전체 도구</a>
+      <a href="../#faq">FAQ</a>
+      <a href="../about/">사이트 안내</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="tool-head">
+    <div class="crumb"><a href="../">퀵툴</a> / 퇴직금·연차수당 계산기</div>
+    <h1>퇴직금·연차수당 계산기</h1>
+    <p class="lead">입사일·퇴사일과 최근 3개월 급여, 상여금·연차수당을 넣으면 1일 평균임금과 예상 퇴직금을 계산합니다. 잔여 연차수당은 통상임금으로 따로 계산합니다.</p>
+  </div>
+
+  <div class="layout">
+    <div class="stack">
+      <div class="field">
+        <div class="seg" role="radiogroup" aria-label="계산 종류">
+          <label><input type="radio" name="stab" value="sev" checked><span>퇴직금 계산</span></label>
+          <label><input type="radio" name="stab" value="leave"><span>잔여 연차수당</span></label>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="panelSev">
+        <div class="stack">
+          <section class="card">
+            <h2>재직 기간</h2>
+            <div class="field-grid">
+              <div class="field">
+                <label for="hireDate">입사일</label>
+                <input type="date" id="hireDate" value="2022-01-01">
+              </div>
+              <div class="field">
+                <label for="leaveDate">퇴사일 <span class="hint">마지막 재직일</span></label>
+                <input type="date" id="leaveDate" value="2027-01-02">
+              </div>
+            </div>
+            <div class="kv mt16"><span class="k">근속기간</span><span class="v" id="outTenure">–</span></div>
+            <p class="callout warn mt12" id="sevWarn" hidden>근속 1년 미만은 근로기준법 제34조에 따른 법정 퇴직금 지급 대상이 아닙니다. (계속근로기간 1년 이상 · 1주 소정근로시간 15시간 이상)</p>
+          </section>
+
+          <section class="card">
+            <h2>최근 3개월 임금</h2>
+            <div class="field">
+              <label for="wage3">최근 3개월 급여 합계 <span class="hint">세전 · 기본급 + 수당 + 상여 포함</span></label>
+              <div class="unit-input"><input type="number" id="wage3" value="12000000" min="0" step="10000" inputmode="numeric"><span>원</span></div>
+            </div>
+            <div class="field-grid">
+              <div class="field">
+                <label for="bonus">최근 1년 상여금 총액 <span class="hint">3/12 가산</span></label>
+                <div class="unit-input"><input type="number" id="bonus" value="4000000" min="0" step="10000" inputmode="numeric"><span>원</span></div>
+              </div>
+              <div class="field">
+                <label for="leavePay">최근 1년 연차수당 총액 <span class="hint">3/12 가산</span></label>
+                <div class="unit-input"><input type="number" id="leavePay" value="0" min="0" step="10000" inputmode="numeric"><span>원</span></div>
+              </div>
+            </div>
+            <p class="note mt12">평균임금 = (최근 3개월 급여 + 상여금 × 3/12 + 연차수당 × 3/12) ÷ 최근 3개월 일수. 상여금·연차수당은 최근 1년 지급액의 3/12 해당분을 3개월 임금에 더합니다. 퇴직금 = 1일 평균임금 × 30일 × (재직일수 ÷ 365).</p>
+          </section>
+
+          <section class="card">
+            <h2>계산 내역</h2>
+            <div class="table-wrap">
+              <table class="data" id="sevTable">
+                <tbody></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="panelLeave" hidden>
+        <section class="card">
+          <h2>잔여 연차수당 (통상임금 기준)</h2>
+          <div class="field-grid">
+            <div class="field">
+              <label for="tWage">월 통상임금 <span class="hint">기본급 + 고정수당</span></label>
+              <div class="unit-input"><input type="number" id="tWage" value="4000000" min="0" step="10000" inputmode="numeric"><span>원</span></div>
+            </div>
+            <div class="field">
+              <label for="leaveDays">미사용 연차 일수</label>
+              <div class="unit-input"><input type="number" id="leaveDays" value="5" min="0" max="60" step="0.5" inputmode="decimal"><span>일</span></div>
+            </div>
+          </div>
+          <div class="kv mt16"><span class="k">통상시급 <small>월 통상임금 ÷ 209시간</small></span><span class="v" id="outHourly">–</span></div>
+          <div class="kv"><span class="k">1일 통상임금 <small>통상시급 × 8시간</small></span><span class="v" id="outDailyLeave">–</span></div>
+          <div class="kv total"><span class="k">잔여 연차수당 <small id="outLeaveLbl">–</small></span><span class="v" id="outLeavePay">–</span></div>
+          <p class="note mt12">월 소정근로시간 209시간(주 40시간) 기준입니다. 통상임금에 포함되는 수당 범위와 소정근로시간은 회사 취업규칙·근로계약에 따라 달라질 수 있고, 연차수당 지급 의무는 연차 유급휴가 부여 방식과 취업규칙에 따라 달라집니다. 참고용 추정치입니다.</p>
+        </section>
+      </div>
+    </div>
+
+    <aside class="stack sticky">
+      <section class="card result-hero">
+        <div class="result-label" id="outHeroLabel">예상 퇴직금 (세전)</div>
+        <div class="result-value" id="outHero">–</div>
+        <div class="result-sub" id="outHeroSub">–</div>
+      </section>
+      <section class="card" id="sideSev">
+        <h2>한눈에</h2>
+        <div class="kv"><span class="k">1일 평균임금</span><span class="v" id="outAvgDaily">–</span></div>
+        <div class="kv"><span class="k">3개월 임금 총액 <small>상여·연차수당 가산</small></span><span class="v" id="outWageTotal">–</span></div>
+        <div class="kv"><span class="k">최근 3개월 일수</span><span class="v" id="outDays3">–</span></div>
+        <div class="kv"><span class="k">재직일수</span><span class="v" id="outDaysWork">–</span></div>
+        <div class="kv total"><span class="k">예상 퇴직금</span><span class="v" id="outSeverance">–</span></div>
+        <p class="note mt12">실제 퇴직금은 퇴직연금(DC·IRP) 정산 방식, 평균임금 산정 제외 기간, 중간정산 여부에 따라 달라질 수 있습니다.</p>
+      </section>
+    </aside>
+  </div>
+
+  <details class="src">
+    <summary>기준 및 출처 (확인일 2027-01-02)</summary>
+    <ul>
+      <li><strong>퇴직금</strong>: 근로기준법 제34조, 같은 법 시행령 제2조·제3조 — 계속근로기간 1년 이상이면 (1일 평균임금 × 30일) × (재직일수 ÷ 365).</li>
+      <li><strong>평균임금</strong>: 근로기준법 시행령 제2조 — 산정 사유 발생일 이전 3개월간 지급된 임금총액 ÷ 그 기간의 총일수. 상여금·연차수당 등 1년을 초과하는 기간에 걸쳐 지급된 임금은 최근 1년 지급액의 3/12를 3개월 임금에 가산합니다.</li>
+      <li><strong>통상임금·월 209시간</strong>: 근로기준법 시행령 제6조 — 주 40시간(1일 8시간) 기준 월 소정근로시간 209시간. 통상시급 = 월 통상임금 ÷ 209, 1일 통상임금 = 통상시급 × 8시간.</li>
+      <li><strong>한계</strong>: 실제 평균임금은 휴업·산재·육아휴직 기간 등 제외 기간과 실제 3개월 임금 변동을 반영해야 하며, 이 계산기는 입력값을 단순 적용한 참고용 추정치입니다.</li>
+    </ul>
+  </details>
+
+  <div class="related">
+    <a href="../salary-table/">2027 연봉 실수령액표<span>연봉 2,400만~1억 5,000만 월 실수령</span></a>
+    <a href="../unemployment/">실업급여 계산기<span>1일 구직급여·소정급여일수·총 예상액</span></a>
+    <a href="../resignation/">사직서·사직사유 복붙 모음<span>상황별 20종 · 한 줄·본문·카톡·메일</span></a>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2027 퀵툴 · 참고용 추정치이며 실제 퇴직금·연차수당은 회사 규정과 평균임금 산정 방식에 따라 달라질 수 있습니다.</span>
+    <span><a href="../">전체 도구</a> · <a href="../about/">사이트 안내 및 개인정보처리방침</a></span>
+  </div>
+</footer>
+<script src="../assets/common.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>

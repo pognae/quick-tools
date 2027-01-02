@@ -162,7 +162,7 @@
 .cats { padding: 56px 0 58px; background: var(--hub-soft); }
 .sec-head h2 { font-size: clamp(24px, 3.2vw, 34px); font-weight: 850; letter-spacing: -0.03em; margin-top: 6px; }
 .sec-head p.sub { margin-top: 10px; color: var(--muted); font-size: 15px; max-width: 600px; }
-.cat-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 26px; }
+.cat-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-top: 26px; }
 .cat-card {
   display: flex; flex-direction: column; align-items: flex-start; text-align: left; min-height: 206px;
   border: 0; border-radius: 16px; padding: 22px 20px 20px; color: #fff; cursor: pointer; font-family: inherit;
@@ -174,9 +174,10 @@
 .cat-card[data-cat-link="estate"] { background: #15181c; }
 .cat-card[data-cat-link="sell"] { background: #1f5ee8; }
 .cat-card[data-cat-link="creator"] { background: #33415c; }
+.cat-card[data-cat-link="doc"] { background: #0e3a52; }
 .cc-num { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; color: rgba(255, 255, 255, 0.6); font-variant-numeric: tabular-nums; }
-.cat-card h3 { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; margin-top: 12px; }
-.cat-card p { margin-top: 8px; font-size: 13.5px; line-height: 1.6; color: rgba(255, 255, 255, 0.8); }
+.cat-card h3 { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; margin-top: 12px; }
+.cat-card p { margin-top: 8px; font-size: 12.5px; line-height: 1.58; color: rgba(255, 255, 255, 0.8); }
 .cc-go { margin-top: auto; padding-top: 16px; font-size: 13px; font-weight: 700; color: #fff; }
 .cc-go::after { content: " →"; }
 

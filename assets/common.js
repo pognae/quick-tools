@@ -97,6 +97,69 @@
     $$(sel, root).forEach(function (el) { el.addEventListener(ev, fn); });
   }
 
+  function toast(msg) {
+    var el = document.querySelector('.qt-toast');
+    if (!el) {
+      el = document.createElement('div');
+      el.className = 'qt-toast';
+      el.setAttribute('role', 'status');
+      el.setAttribute('aria-live', 'polite');
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.classList.add('show');
+    window.clearTimeout(el._t);
+    el._t = window.setTimeout(function () { el.classList.remove('show'); }, 1900);
+  }
+
+  function copyText(text, doneMsg) {
+    text = String(text == null ? '' : text);
+    function ok() { toast(doneMsg || '복사됨'); }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); ok(); } catch (e) { toast('복사에 실패했습니다 — 직접 선택해 복사하세요'); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok).catch(fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  /** '1,234원' -> '1234' */
+  function digitsOnly(s) { return String(s == null ? '' : s).replace(/[^0-9.\-]/g, ''); }
+
+  /** Date -> 'YYYY-MM-DD' (local) */
+  function isoDate(d) {
+    var y = d.getFullYear(), m = ('0' + (d.getMonth() + 1)).slice(-2), dd = ('0' + d.getDate()).slice(-2);
+    return y + '-' + m + '-' + dd;
+  }
+
+  /** '2027-01-02' -> Date (local midnight); invalid -> null */
+  function parseDate(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ''));
+    if (!m) return null;
+    var d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+    if (d.getFullYear() !== Number(m[1]) || d.getMonth() !== Number(m[2]) - 1 || d.getDate() !== Number(m[3])) return null;
+    return d;
+  }
+
+  var DOW_KR = ['일', '월', '화', '수', '목', '금', '토'];
+  function fmtDateKR(d) {
+    return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + DOW_KR[d.getDay()] + ')';
+  }
+  function fmtDateDot(d) {
+    return d.getFullYear() + '.' + (d.getMonth() + 1) + '.' + d.getDate();
+  }
+  function daysBetween(a, b) { return Math.round((b - a) / 86400000); }
+
   // Postype funnel CTA: GA4 click event (tool, url)
   document.addEventListener('click', function (ev) {
     var t = ev.target;
@@ -112,6 +175,8 @@
 
   global.QT = {
     $: $, $$: $$, clamp: clamp, toNum: toNum, fmtInt: fmtInt, won: won, shortWon: shortWon, pct: pct,
-    bindPair: bindPair, rawNum: rawNum, radioValue: radioValue, onAll: onAll
+    bindPair: bindPair, rawNum: rawNum, radioValue: radioValue, onAll: onAll,
+    toast: toast, copy: copyText, digitsOnly: digitsOnly, isoDate: isoDate, parseDate: parseDate,
+    fmtDateKR: fmtDateKR, fmtDateDot: fmtDateDot, daysBetween: daysBetween, DOW_KR: DOW_KR
   };
 })(window);

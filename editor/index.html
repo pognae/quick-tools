@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8RHZYSE5F2"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-8RHZYSE5F2');
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>간편 이미지 편집기 — 자르기·모자이크·회전·텍스트·용량 조절 | 퀵툴</title>
+  <meta name="description" content="브라우저 안에서만 이미지를 자르기(1:1·4:5·16:9·3:2), 회전·반전, 밝기·대비·채도 보정, 드래그 모자이크·블러로 얼굴·번호판 가리기, 텍스트 워터마크, PNG·JPG·WebP 변환까지 처리하고 다운로드합니다.">
+  <link rel="canonical" href="https://quicktools-kr.vercel.app/editor/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="간편 이미지 편집기 — 자르기·모자이크·워터마크 | 퀵툴">
+  <meta property="og:description" content="업로드 없이 브라우저에서 자르기, 모자이크·블러, 보정, 텍스트, 포맷 변환 후 다운로드.">
+  <meta property="og:url" content="https://quicktools-kr.vercel.app/editor/">
+  <meta property="og:locale" content="ko_KR">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="brand-mark">Q</span>퀵툴</a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="../#tools">전체 도구</a>
+      <a href="../#faq">FAQ</a>
+      <a href="../about/">사이트 안내</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="tool-head">
+    <div class="crumb"><a href="../">퀵툴</a> / 간편 이미지 편집기</div>
+    <h1>간편 이미지 편집기</h1>
+    <p class="lead">사진을 올리면 브라우저 안에서만 자르기, 회전·반전, 밝기·대비·채도 보정, 얼굴·번호판 가리기용 모자이크·블러, 텍스트 워터마크를 적용하고 PNG·JPG·WebP로 저장합니다.</p>
+  </div>
+
+  <div class="layout">
+    <div class="stack">
+      <section class="card">
+        <label class="dropzone wide" id="dropzone" for="file">
+          <strong>이미지 파일을 선택하거나 여기로 끌어다 놓으세요</strong><br>
+          JPG · PNG · WebP · GIF(첫 프레임) · 긴 변 2400px 자동 축소 · 서버 전송 0건
+          <input type="file" id="file" accept="image/*">
+        </label>
+        <div class="file-meta" id="fileMeta">선택된 이미지가 없습니다.</div>
+        <div class="stage-holder mt12">
+          <div class="stage-empty" id="stageEmpty"><strong>편집할 이미지가 없습니다</strong>위 버튼으로 이미지를 고르면 편집 화면이 나타납니다.</div>
+          <div class="stage-wrap tool-crop" id="stageWrap" hidden>
+            <canvas id="view" width="10" height="10"></canvas>
+            <canvas id="overlay" width="10" height="10" aria-label="편집 캔버스"></canvas>
+          </div>
+        </div>
+        <div class="ed-status" id="stageStatus" aria-live="polite">—</div>
+      </section>
+
+      <section class="card">
+        <h2>도구</h2>
+        <div class="ed-toolbar">
+          <div class="ed-tool">
+            <span>작업 선택</span>
+            <div class="seg" role="radiogroup" aria-label="작업 선택">
+              <label><input type="radio" name="tool" value="crop" checked><span>자르기</span></label>
+              <label><input type="radio" name="tool" value="mosaic"><span>모자이크</span></label>
+              <label><input type="radio" name="tool" value="blur"><span>블러</span></label>
+            </div>
+          </div>
+          <div class="ed-tool">
+            <span>자르기 비율</span>
+            <div class="seg" role="radiogroup" aria-label="자르기 비율">
+              <label><input type="radio" name="ratio" value="free" checked><span>자유</span></label>
+              <label><input type="radio" name="ratio" value="1:1"><span>1:1</span></label>
+              <label><input type="radio" name="ratio" value="4:5"><span>4:5</span></label>
+              <label><input type="radio" name="ratio" value="16:9"><span>16:9</span></label>
+              <label><input type="radio" name="ratio" value="3:2"><span>3:2</span></label>
+            </div>
+          </div>
+          <div class="ed-tool">
+            <span>브러시 크기 <b id="vBrush">28</b>px</span>
+            <div class="slider-row" style="width:160px"><input type="range" id="brushSize" min="8" max="80" value="28" aria-label="브러시 크기"></div>
+          </div>
+        </div>
+        <div class="btn-row mt12">
+          <button class="btn sm primary" type="button" id="cropApply" disabled>자르기 적용</button>
+          <button class="btn sm" type="button" id="cropReset" disabled>선택 초기화</button>
+          <button class="btn sm" type="button" id="rotL" disabled>↺ 왼쪽 90°</button>
+          <button class="btn sm" type="button" id="rotR" disabled>↻ 오른쪽 90°</button>
+          <button class="btn sm" type="button" id="flipH" disabled>좌우 반전</button>
+          <button class="btn sm" type="button" id="flipV" disabled>상하 반전</button>
+          <button class="btn sm" type="button" id="undo" disabled>실행 취소</button>
+          <button class="btn sm" type="button" id="resetAll" disabled>원본으로</button>
+        </div>
+        <p class="note mt12">자르기: 이미지 위 사각형을 끌어 옮기고 모서리를 끌어 크기를 바꾼 뒤 [자르기 적용]을 누릅니다. 모자이크·블러: 이미지 위를 드래그해 가립니다. 모든 작업은 [실행 취소]로 되돌릴 수 있습니다.</p>
+      </section>
+
+      <section class="card">
+        <h2>밝기·대비·채도 보정 <span class="hint">저장 시 적용</span></h2>
+        <div class="ed-grid">
+          <div class="slider-row"><label for="bright">밝기</label><input type="range" id="bright" min="50" max="150" value="100"><output id="vBright">100%</output></div>
+          <div class="slider-row"><label for="contrast">대비</label><input type="range" id="contrast" min="50" max="150" value="100"><output id="vContrast">100%</output></div>
+          <div class="slider-row"><label for="sat">채도</label><input type="range" id="sat" min="0" max="200" value="100"><output id="vSat">100%</output></div>
+        </div>
+        <div class="btn-row mt12"><button class="btn sm" type="button" id="resetAdj">보정 초기화</button></div>
+      </section>
+
+      <section class="card">
+        <h2>텍스트 워터마크·라벨</h2>
+        <div class="field-grid">
+          <div class="field">
+            <label for="wmText">넣을 텍스트</label>
+            <input type="text" id="wmText" maxlength="60" placeholder="예: ⓒ 2027 내 채널">
+          </div>
+          <div class="field">
+            <label for="wmPos">위치</label>
+            <select id="wmPos">
+              <option value="br" selected>오른쪽 아래</option>
+              <option value="bl">왼쪽 아래</option>
+              <option value="center">가운데</option>
+              <option value="tr">오른쪽 위</option>
+              <option value="tl">왼쪽 위</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="wmSize">글자 크기 <span class="hint">px</span></label>
+            <div class="slider-row"><input type="range" id="wmSize" min="14" max="120" value="36" aria-label="글자 크기"><output id="vWmSize">36</output></div>
+          </div>
+          <div class="field">
+            <label class="field-label">글자색</label>
+            <div class="seg" role="radiogroup" aria-label="글자색">
+              <label><input type="radio" name="wmColor" value="white" checked><span>흰색</span></label>
+              <label><input type="radio" name="wmColor" value="black"><span>검은색</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="btn-row mt12"><button class="btn sm" type="button" id="wmAdd" disabled>텍스트 넣기</button></div>
+      </section>
+
+      <section class="card">
+        <h2>저장</h2>
+        <div class="ed-toolbar">
+          <div class="ed-tool">
+            <span>형식</span>
+            <div class="seg" role="radiogroup" aria-label="저장 형식">
+              <label><input type="radio" name="fmt" value="image/png" checked><span>PNG</span></label>
+              <label><input type="radio" name="fmt" value="image/jpeg"><span>JPG</span></label>
+              <label><input type="radio" name="fmt" value="image/webp"><span>WebP</span></label>
+            </div>
+          </div>
+          <div class="ed-tool">
+            <span>품질 <b id="vQuality">90</b>% (JPG·WebP)</span>
+            <div class="slider-row" style="width:180px"><input type="range" id="quality" min="10" max="100" value="90" aria-label="저장 품질"><output id="outQuality">90%</output></div>
+          </div>
+        </div>
+        <div class="btn-row mt12">
+          <button class="btn primary" type="button" id="download" disabled>다운로드</button>
+          <span class="note" id="outInfo">이미지를 올리면 저장 형식과 크기가 표시됩니다.</span>
+        </div>
+      </section>
+    </div>
+
+    <aside class="stack sticky">
+      <section class="card result-hero">
+        <div class="result-label">현재 이미지</div>
+        <div class="result-value" id="outDim" style="font-size:26px">–</div>
+        <div class="result-sub" id="outDimSub">–</div>
+      </section>
+      <section class="card">
+        <h2>편집 안내</h2>
+        <ul style="margin:0;padding-left:18px;font-size:14px;color:var(--ink-2);line-height:1.8">
+          <li>모든 편집은 브라우저(Canvas) 안에서만 처리되며 이미지가 서버로 전송되지 않습니다.</li>
+          <li>얼굴·전화번호·차량 번호판·주소 등 민감정보는 모자이크·블러로 가린 뒤 저장하세요.</li>
+          <li>긴 변이 2400px을 넘는 이미지는 2400px로 줄여 불러옵니다.</li>
+          <li>밝기·대비·채도는 미리보기에 바로 반영되고 저장할 때 적용됩니다.</li>
+          <li>형식 변환·용량 맞춤 압축만 필요하면 <a class="link-arrow" href="../image/">1초 이미지 손질 툴</a>을 쓰세요.</li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+
+  <details class="src">
+    <summary>처리 방식 (확인일 2027-01-02)</summary>
+    <ul>
+      <li><strong>로컬 처리</strong>: 파일은 FileReader로 읽어 HTML Canvas에서만 그립니다. 네트워크 전송·저장이 없고 창을 닫으면 사라집니다.</li>
+      <li><strong>자르기</strong>: 선택 영역을 원본 픽셀 좌표로 환산해 새 캔버스에 복사합니다. 1:1 · 4:5 · 16:9 · 3:2 비율은 선택 시 가운데 최대 영역으로 자동 맞춤됩니다.</li>
+      <li><strong>모자이크</strong>: 브러시 반경 안 픽셀을 블록 평균으로 치환합니다. <strong>블러</strong>: 브러시 반경 안에 가우시안 블러 필터를 적용합니다.</li>
+      <li><strong>보정</strong>: Canvas 2D filter(brightness·contrast·saturate)로 미리보기와 저장본에 동일하게 적용합니다.</li>
+      <li><strong>저장</strong>: PNG(무손실), JPG·WebP(품질 10~100%). JPG는 투명 영역을 흰색으로 채웁니다.</li>
+    </ul>
+  </details>
+
+  <div class="related">
+    <a href="../image/">1초 이미지 손질 툴<span>용량 맞춤 압축·WebP 변환·규격 리사이즈</span></a>
+    <a href="../preview/">썸네일·제목 잘림 미리보기<span>유튜브·블로그·검색 카드</span></a>
+    <a href="../textutil/">글자수·바이트·텍스트 정리기<span>UTF-8·EUC-KR 세기·정리</span></a>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2027 퀵툴 · 이미지는 서버로 전송되지 않으며 브라우저 메모리 안에서만 편집됩니다.</span>
+    <span><a href="../">전체 도구</a> · <a href="../about/">사이트 안내 및 개인정보처리방침</a></span>
+  </div>
+</footer>
+<script src="../assets/common.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>

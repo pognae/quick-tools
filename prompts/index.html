@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8RHZYSE5F2"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-8RHZYSE5F2');
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 프롬프트 복붙 허브 — 직장인 실무 템플릿 27종 | 퀵툴</title>
+  <meta name="description" content="보고서 3줄 요약, 거절·사과·일정조율 메일, 회의록 액션아이템, 엑셀 수식 요청, PPT 목차, 계약서 독소조항 체크, 면접 답변까지 3040 직장인 실무 AI 프롬프트 템플릿을 빈칸만 채워 복사합니다.">
+  <link rel="canonical" href="https://quicktools-kr.vercel.app/prompts/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AI 프롬프트 복붙 허브 — 직장인 실무 템플릿 | 퀵툴">
+  <meta property="og:description" content="대괄호 빈칸만 채우면 완성되는 실무 AI 프롬프트를 검색하고 원클릭으로 복사합니다.">
+  <meta property="og:url" content="https://quicktools-kr.vercel.app/prompts/">
+  <meta property="og:locale" content="ko_KR">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="brand-mark">Q</span>퀵툴</a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="../#tools">전체 도구</a>
+      <a href="../#faq">FAQ</a>
+      <a href="../about/">사이트 안내</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="tool-head">
+    <div class="crumb"><a href="../">퀵툴</a> / AI 프롬프트 복붙 허브</div>
+    <h1>초간단 AI 프롬프트 복붙 허브</h1>
+    <p class="lead">보고서 요약, 거절·사과 메일, 회의록, 엑셀 수식, PPT 목차, 계약서 검토, 면접 답변까지 — 3040 직장인 실무에 바로 쓰는 AI 프롬프트 27종입니다. 대괄호 빈칸만 채우고 복사해 붙여넣으세요.</p>
+  </div>
+
+  <div class="layout">
+    <div class="stack">
+      <section class="card">
+        <div class="field">
+          <label for="pSearch">프롬프트 검색</label>
+          <input type="search" id="pSearch" placeholder="예: 메일, 회의록, 엑셀, 면접, 계약서" autocomplete="off">
+        </div>
+        <div class="chips mt12" id="pCats" role="group" aria-label="카테고리 필터"></div>
+        <p class="note mt12" id="pCount" role="status" aria-live="polite">–</p>
+      </section>
+      <div class="tpl-list" id="pList"></div>
+      <div class="callout" id="pEmpty" hidden>검색 결과가 없습니다. 다른 키워드로 검색하거나 카테고리를 전체로 되돌려 보세요.</div>
+    </div>
+
+    <aside class="stack sticky">
+      <section class="card flat">
+        <h2>빈칸 채우기</h2>
+        <p class="note" id="pSelTitle">템플릿을 선택하세요.</p>
+        <div id="pFields" class="mt12"></div>
+      </section>
+      <section class="card">
+        <h2>완성 프롬프트</h2>
+        <pre class="out-text" id="pOut"></pre>
+        <div class="btn-row mt12">
+          <button class="btn primary" type="button" id="pCopy" disabled>복사</button>
+          <button class="btn" type="button" id="pReset" disabled>빈칸 비우기</button>
+        </div>
+        <p class="note mt12">대괄호 [ ] 안을 채우면 완성 문구가 바로 바뀝니다. 비워 두면 대괄호가 그대로 남습니다.</p>
+      </section>
+    </aside>
+  </div>
+
+  <details class="src">
+    <summary>사용 안내 (확인일 2027-01-02)</summary>
+    <ul>
+      <li>프롬프트는 ChatGPT·Claude·Gemini 등 어떤 AI 대화창에 붙여넣어도 동작하는 일반 문장형입니다.</li>
+      <li>대괄호 안에는 구체적인 숫자·기간·이름을 넣을수록 결과가 좋아집니다. 회사 기밀·개인정보는 넣지 마세요.</li>
+      <li>AI 답변은 사실 확인이 필요합니다. 특히 계약·세금·법률 관련 내용은 원문과 전문가 확인을 거치세요.</li>
+      <li>입력한 빈칸 값은 브라우저 메모리 안에서만 쓰이고 서버로 전송되지 않습니다.</li>
+    </ul>
+  </details>
+
+  <div class="related">
+    <a href="../resignation/">사직서·사직사유 복붙 모음<span>상황별 20종</span></a>
+    <a href="../leave-reason/">휴가·연차 사유 복붙 모음<span>상황별 22종</span></a>
+    <a href="../textutil/">글자수·바이트·텍스트 정리기<span>글자수 세기·줄 정리</span></a>
+  </div>
+
+  <section class="funnel" aria-label="함께 보면 좋은 실무 체크리스트·템플릿">
+    <p class="funnel-label">함께 보면 좋은 실무 체크리스트·템플릿</p>
+    <a class="funnel-link" href="https://www.postype.com/@guidelab" target="_blank" rel="noopener noreferrer" data-funnel="postype" data-tool="prompts">
+      <span class="funnel-title">쓸모있는 가이드 — 직장인 실무 체크리스트·템플릿 모음</span>
+      <span class="funnel-meta">포스타입 · 새 창에서 보기 →</span>
+    </a>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2027 퀵툴 · 프롬프트는 참고용이며 AI 답변의 정확성은 직접 확인하세요.</span>
+    <span><a href="../">전체 도구</a> · <a href="../about/">사이트 안내 및 개인정보처리방침</a></span>
+  </div>
+</footer>
+<script src="../assets/common.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>

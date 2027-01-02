@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8RHZYSE5F2"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-8RHZYSE5F2');
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>예금·적금·복리 이자 계산기 — 세후 만기수령액·과세 | 퀵툴</title>
+  <meta name="description" content="예금(거치식)·적금(정액적립)·복리 투자를 단리·월복리와 일반과세(15.4%)·세금우대(9.5%)·비과세로 계산해 세전이자, 세금, 세후 만기수령액과 기간별 내역표를 보여줍니다.">
+  <link rel="canonical" href="https://quicktools-kr.vercel.app/savings/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="예적금·복리·이자 계산기 | 퀵툴">
+  <meta property="og:description" content="단리·월복리, 과세 방식별 세후 만기수령액과 기간별 적립 내역을 계산합니다.">
+  <meta property="og:url" content="https://quicktools-kr.vercel.app/savings/">
+  <meta property="og:locale" content="ko_KR">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="brand-mark">Q</span>퀵툴</a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="../#tools">전체 도구</a>
+      <a href="../#faq">FAQ</a>
+      <a href="../about/">사이트 안내</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="tool-head">
+    <div class="crumb"><a href="../">퀵툴</a> / 예적금·복리·이자 계산기</div>
+    <h1>예적금·복리·이자 계산기</h1>
+    <p class="lead">예금(거치식)·적금(정액적립)·복리 투자를 단리·월복리와 과세 방식별로 계산해 세전이자, 세금, 세후 만기수령액과 기간별 내역을 보여줍니다.</p>
+  </div>
+
+  <div class="layout">
+    <div class="stack">
+      <div class="field">
+        <div class="seg" role="radiogroup" aria-label="상품 종류">
+          <label><input type="radio" name="stype" value="deposit" checked><span>예금 (거치식)</span></label>
+          <label><input type="radio" name="stype" value="install"><span>적금 (정액적립)</span></label>
+          <label><input type="radio" name="stype" value="compound"><span>복리 투자</span></label>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="panelDeposit">
+        <section class="card">
+          <h2>예금 조건</h2>
+          <div class="field-grid">
+            <div class="field">
+              <label for="dAmt">원금</label>
+              <div class="unit-input"><input type="number" id="dAmt" value="10000000" min="0" step="100000" inputmode="numeric"><span>원</span></div>
+            </div>
+            <div class="field">
+              <label for="dRate">연이율 <span class="hint">세전</span></label>
+              <div class="unit-input"><input type="number" id="dRate" value="3" min="0" max="30" step="0.01" inputmode="decimal"><span>%</span></div>
+            </div>
+            <div class="field">
+              <label for="dMonths">기간</label>
+              <div class="unit-input"><input type="number" id="dMonths" value="12" min="1" max="600" step="1" inputmode="numeric"><span>개월</span></div>
+            </div>
+            <div class="field">
+              <label class="field-label">이자 방식</label>
+              <div class="seg" role="radiogroup" aria-label="예금 이자 방식">
+                <label><input type="radio" name="dComp" value="simple" checked><span>단리</span></label>
+                <label><input type="radio" name="dComp" value="monthly"><span>월복리</span></label>
+              </div>
+            </div>
+          </div>
+          <div class="field mt16">
+            <label class="field-label">과세</label>
+            <div class="seg" role="radiogroup" aria-label="예금 과세">
+              <label><input type="radio" name="dTax" value="15.4" checked><span>일반과세 15.4%</span></label>
+              <label><input type="radio" name="dTax" value="9.5"><span>세금우대 9.5%</span></label>
+              <label><input type="radio" name="dTax" value="0"><span>비과세 0%</span></label>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="tab-panel" id="panelInstall" hidden>
+        <section class="card">
+          <h2>적금 조건</h2>
+          <div class="field-grid">
+            <div class="field">
+              <label for="iAmt">월 납입액</label>
+              <div class="unit-input"><input type="number" id="iAmt" value="500000" min="0" step="10000" inputmode="numeric"><span>원</span></div>
+            </div>
+            <div class="field">
+              <label for="iRate">연이율 <span class="hint">세전</span></label>
+              <div class="unit-input"><input type="number" id="iRate" value="3.2" min="0" max="30" step="0.01" inputmode="decimal"><span>%</span></div>
+            </div>
+            <div class="field">
+              <label for="iMonths">기간</label>
+              <div class="unit-input"><input type="number" id="iMonths" value="12" min="1" max="600" step="1" inputmode="numeric"><span>개월</span></div>
+            </div>
+            <div class="field">
+              <label class="field-label">이자 방식</label>
+              <div class="seg" role="radiogroup" aria-label="적금 이자 방식">
+                <label><input type="radio" name="iComp" value="simple" checked><span>단리</span></label>
+                <label><input type="radio" name="iComp" value="monthly"><span>월복리</span></label>
+              </div>
+            </div>
+          </div>
+          <div class="field mt16">
+            <label class="field-label">과세</label>
+            <div class="seg" role="radiogroup" aria-label="적금 과세">
+              <label><input type="radio" name="iTax" value="15.4" checked><span>일반과세 15.4%</span></label>
+              <label><input type="radio" name="iTax" value="9.5"><span>세금우대 9.5%</span></label>
+              <label><input type="radio" name="iTax" value="0"><span>비과세 0%</span></label>
+            </div>
+          </div>
+          <p class="note mt12">매월 초에 같은 금액을 납입하는 정액적립식으로 계산합니다. 단리는 월 납입액 × 연이율 ÷ 12 × n(n+1) ÷ 2, 월복리는 납입 회차별 월복리 이자를 합산합니다.</p>
+        </section>
+      </div>
+
+      <div class="tab-panel" id="panelCompound" hidden>
+        <section class="card">
+          <h2>복리 투자 조건</h2>
+          <div class="field-grid">
+            <div class="field">
+              <label for="cAmt">초기 투자금</label>
+              <div class="unit-input"><input type="number" id="cAmt" value="10000000" min="0" step="100000" inputmode="numeric"><span>원</span></div>
+            </div>
+            <div class="field">
+              <label for="cRate">연 수익률 <span class="hint">세전</span></label>
+              <div class="unit-input"><input type="number" id="cRate" value="5" min="0" max="30" step="0.1" inputmode="decimal"><span>%</span></div>
+            </div>
+            <div class="field">
+              <label for="cYears">기간</label>
+              <div class="unit-input"><input type="number" id="cYears" value="10" min="1" max="50" step="1" inputmode="numeric"><span>년</span></div>
+            </div>
+            <div class="field">
+              <label class="field-label">복리 주기</label>
+              <div class="seg" role="radiogroup" aria-label="복리 주기">
+                <label><input type="radio" name="cComp" value="annual"><span>연복리</span></label>
+                <label><input type="radio" name="cComp" value="monthly" checked><span>월복리</span></label>
+              </div>
+            </div>
+          </div>
+          <div class="field mt16">
+            <label class="field-label">과세</label>
+            <div class="seg" role="radiogroup" aria-label="복리 투자 과세">
+              <label><input type="radio" name="cTax" value="15.4" checked><span>일반과세 15.4%</span></label>
+              <label><input type="radio" name="cTax" value="9.5"><span>세금우대 9.5%</span></label>
+              <label><input type="radio" name="cTax" value="0"><span>비과세 0%</span></label>
+            </div>
+          </div>
+          <p class="note mt12">월복리는 연 수익률을 12로 나눈 월 수익률로 매월 재투자합니다. 예금·적금·펀드 수익률이 아니라 단순 복리 가정이며, 수수료·세외 비용은 반영하지 않았습니다.</p>
+        </section>
+      </div>
+
+      <section class="card">
+        <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:10px">
+          <h2 style="margin:0">기간별 적립 내역</h2>
+          <div class="seg" role="radiogroup" aria-label="내역 단위">
+            <label><input type="radio" name="sunit" value="year" checked><span>연차</span></label>
+            <label><input type="radio" name="sunit" value="month"><span>월차</span></label>
+          </div>
+        </div>
+        <div class="table-wrap table-scroll mt12">
+          <table class="data" id="schedTable">
+            <thead><tr><th>기간</th><th class="r" id="thPrincipal">원금</th><th class="r">세전이자</th><th class="r">세금</th><th class="r">세후 평가액</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="note mt12">중간 행의 세금은 만기 일시과세를 가정해 누적 이자에 세율을 적용한 예상치입니다. 실제 중도해지 이자율·과세 방식은 금융사 약정에 따릅니다.</p>
+      </section>
+    </div>
+
+    <aside class="stack sticky">
+      <section class="card result-hero">
+        <div class="result-label">세후 만기수령액</div>
+        <div class="result-value" id="outFinal">–</div>
+        <div class="result-sub" id="outFinalSub">–</div>
+      </section>
+      <section class="card">
+        <h2>이자·세금 내역</h2>
+        <div class="kv"><span class="k">원금 <small id="lblPrincipal">납입 원금</small></span><span class="v" id="outPrincipal">–</span></div>
+        <div class="kv"><span class="k">세전 이자</span><span class="v" id="outInterest">–</span></div>
+        <div class="kv"><span class="k">세금 <small id="lblTaxRate">일반과세 15.4%</small></span><span class="v" id="outTax">–</span></div>
+        <div class="kv"><span class="k">세후 이자</span><span class="v" id="outAfterTax">–</span></div>
+        <div class="kv"><span class="k">기간 수익률 <small>세후 이자 ÷ 원금</small></span><span class="v" id="outYield">–</span></div>
+        <div class="kv total"><span class="k">세후 만기수령액</span><span class="v" id="outFinal2">–</span></div>
+        <p class="note mt12">세금 = 세전 이자 × 세율 (일반과세 15.4% = 소득세 14% + 지방소득세 1.4%). 비과세·세금우대는 요건을 충족하는 상품에만 적용됩니다.</p>
+      </section>
+    </aside>
+  </div>
+
+  <details class="src">
+    <summary>기준 및 계산식 (확인일 2027-01-02)</summary>
+    <ul>
+      <li><strong>과세</strong>: 소득세법 제129조 — 이자소득세 14% + 지방소득세 1.4% = 15.4% (일반과세). 세금우대 9.5%, 비과세 0%는 요건 충족 상품 기준.</li>
+      <li><strong>예금(거치식)</strong>: 단리 = 원금 × 연이율 × 개월 ÷ 12, 월복리 = 원금 × ((1 + 연이율 ÷ 12)^개월 − 1).</li>
+      <li><strong>적금(정액적립)</strong>: 매월 초 납입 가정. 단리 이자 = 월 납입액 × 연이율 ÷ 12 × n(n+1) ÷ 2, 월복리 = 월 납입액 × Σ((1 + 연이율 ÷ 12)^k − 1), k = 1…n.</li>
+      <li><strong>복리 투자</strong>: 연복리 = 원금 × (1 + 연 수익률)^년, 월복리 = 원금 × (1 + 연 수익률 ÷ 12)^(년 × 12).</li>
+      <li><strong>한계</strong>: 금리 변동 없이 만기까지 유지된다는 가정의 참고용 추정치입니다. 실제 이자·세금은 금융사 약정, 예금자보호 한도, 금융소득 종합과세 등에 따라 달라집니다.</li>
+    </ul>
+  </details>
+
+  <div class="related">
+    <a href="../salary-table/">2027 연봉 실수령액표<span>연봉별 월 실수령액 한눈에</span></a>
+    <a href="../loan/">대출 갈아타기 손익분기<span>월 절감액·손익분기 개월</span></a>
+    <a href="../vat/">부가세·견적·할인율 계산기<span>공급가 역산·할인율·금액 복사</span></a>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2027 퀵툴 · 참고용 추정치이며 실제 이자는 금융사 약정과 예금자보호·과세 요건에 따라 달라집니다.</span>
+    <span><a href="../">전체 도구</a> · <a href="../about/">사이트 안내 및 개인정보처리방침</a></span>
+  </div>
+</footer>
+<script src="../assets/common.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>

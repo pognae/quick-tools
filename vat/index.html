@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8RHZYSE5F2"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-8RHZYSE5F2');
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>부가세·견적 단가·할인율 계산기 — 공급가 합계 역산·복사 | 퀵툴</title>
+  <meta name="description" content="공급가에서 부가세 10% 합계 계산, 합계 금액에서 공급가 역산, 수량·단가·할인율 견적 계산, 정가와 판매가로 할인율 역산까지 계산하고 금액을 쉼표 포함·숫자만으로 원클릭 복사합니다.">
+  <link rel="canonical" href="https://quicktools-kr.vercel.app/vat/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="부가세·견적단가·할인율 계산기 | 퀵툴">
+  <meta property="og:description" content="공급가↔합계 역산, 견적 단가·할인율 계산과 금액 원클릭 복사.">
+  <meta property="og:url" content="https://quicktools-kr.vercel.app/vat/">
+  <meta property="og:locale" content="ko_KR">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="brand-mark">Q</span>퀵툴</a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="../#tools">전체 도구</a>
+      <a href="../#faq">FAQ</a>
+      <a href="../about/">사이트 안내</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="tool-head">
+    <div class="crumb"><a href="../">퀵툴</a> / 부가세·견적·할인율 계산기</div>
+    <h1>부가세·견적단가·할인율 계산기</h1>
+    <p class="lead">공급가와 부가세 10%를 오가며 계산하고, 수량·단가·할인율로 견적 금액을 뽑고, 정가와 판매가로 할인율을 역산합니다. 결과 금액은 쉼표 포함·숫자만으로 바로 복사합니다.</p>
+  </div>
+
+  <div class="layout">
+    <div class="stack">
+      <div class="field">
+        <div class="seg" role="radiogroup" aria-label="계산 종류">
+          <label><input type="radio" name="vt" value="vat" checked><span>부가세</span></label>
+          <label><input type="radio" name="vt" value="quote"><span>견적·단가</span></label>
+          <label><input type="radio" name="vt" value="discount"><span>할인율</span></label>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="panelVat">
+        <section class="card">
+          <h2>부가세 계산</h2>
+          <div class="field">
+            <label class="field-label" id="vDirLbl">계산 방향</label>
+            <div class="seg" role="radiogroup" aria-labelledby="vDirLbl">
+              <label><input type="radio" name="vDir" value="supply" checked><span>공급가 → 합계</span></label>
+              <label><input type="radio" name="vDir" value="total"><span>합계 → 공급가 역산</span></label>
+            </div>
+          </div>
+          <div class="field">
+            <label for="vAmount" id="vAmountLbl">공급가액 <span class="hint">부가세 별도</span></label>
+            <div class="unit-input"><input type="number" id="vAmount" value="12345" min="0" step="1" inputmode="numeric"><span>원</span></div>
+          </div>
+          <div class="field">
+            <label class="field-label">원 단위 처리</label>
+            <div class="seg" role="radiogroup" aria-label="원 단위 처리">
+              <label><input type="radio" name="vRound" value="none" checked><span>그대로 (소수)</span></label>
+              <label><input type="radio" name="vRound" value="floor"><span>절사</span></label>
+              <label><input type="radio" name="vRound" value="round"><span>반올림</span></label>
+              <label><input type="radio" name="vRound" value="ceil"><span>올림</span></label>
+            </div>
+          </div>
+          <p class="note mt12">공급가 → 합계: 부가세 = 공급가 × 10%, 합계 = 공급가 + 부가세. 합계 → 공급가 역산: 공급가 = 합계 ÷ 1.1, 부가세 = 합계 − 공급가. 원 단위 처리는 파생 금액(부가세 또는 역산 공급가)에 적용합니다.</p>
+        </section>
+      </div>
+
+      <div class="tab-panel" id="panelQuote" hidden>
+        <section class="card">
+          <h2>견적·단가 계산</h2>
+          <div class="field-grid">
+            <div class="field">
+              <label for="qQty">수량</label>
+              <div class="unit-input"><input type="number" id="qQty" value="10" min="0" step="1" inputmode="numeric"><span>개</span></div>
+            </div>
+            <div class="field">
+              <label for="qUnit">단가</label>
+              <div class="unit-input"><input type="number" id="qUnit" value="35000" min="0" step="100" inputmode="numeric"><span>원</span></div>
+            </div>
+            <div class="field">
+              <label for="qDisc">할인율</label>
+              <div class="unit-input"><input type="number" id="qDisc" value="10" min="0" max="100" step="0.1" inputmode="decimal"><span>%</span></div>
+            </div>
+            <div class="field">
+              <label class="field-label">단가 기준</label>
+              <div class="seg" role="radiogroup" aria-label="단가 기준">
+                <label><input type="radio" name="qVat" value="excl" checked><span>부가세 별도</span></label>
+                <label><input type="radio" name="qVat" value="incl"><span>부가세 포함</span></label>
+              </div>
+            </div>
+          </div>
+          <div class="field mt16">
+            <label class="field-label">원 단위 처리</label>
+            <div class="seg" role="radiogroup" aria-label="견적 원 단위 처리">
+              <label><input type="radio" name="qRound" value="none" checked><span>그대로 (소수)</span></label>
+              <label><input type="radio" name="qRound" value="floor"><span>절사</span></label>
+              <label><input type="radio" name="qRound" value="round"><span>반올림</span></label>
+              <label><input type="radio" name="qRound" value="ceil"><span>올림</span></label>
+            </div>
+          </div>
+          <p class="note mt12">정가 합계 = 수량 × 단가, 할인액 = 정가 합계 × 할인율, 할인 후 금액에서 부가세 10%를 계산합니다. 단가가 부가세 포함이면 할인 후 금액을 합계로 보고 공급가액을 역산합니다.</p>
+        </section>
+      </div>
+
+      <div class="tab-panel" id="panelDiscount" hidden>
+        <section class="card">
+          <h2>할인율 계산</h2>
+          <div class="field">
+            <label class="field-label" id="dModeLbl">계산 방향</label>
+            <div class="seg" role="radiogroup" aria-labelledby="dModeLbl">
+              <label><input type="radio" name="dMode" value="rate" checked><span>할인율 → 판매가</span></label>
+              <label><input type="radio" name="dMode" value="reverse"><span>정가·판매가 → 할인율</span></label>
+            </div>
+          </div>
+          <div class="field-grid">
+            <div class="field">
+              <label for="dPrice">정가</label>
+              <div class="unit-input"><input type="number" id="dPrice" value="50000" min="0" step="1000" inputmode="numeric"><span>원</span></div>
+            </div>
+            <div class="field" id="fldDRate">
+              <label for="dRate">할인율</label>
+              <div class="unit-input"><input type="number" id="dRate" value="15" min="0" max="100" step="0.1" inputmode="decimal"><span>%</span></div>
+            </div>
+            <div class="field" id="fldDSale" hidden>
+              <label for="dSale">판매가</label>
+              <div class="unit-input"><input type="number" id="dSale" value="42500" min="0" step="1000" inputmode="numeric"><span>원</span></div>
+            </div>
+          </div>
+          <p class="note mt12">할인율 = (정가 − 판매가) ÷ 정가 × 100. 할인율 → 판매가: 판매가 = 정가 × (1 − 할인율 ÷ 100).</p>
+        </section>
+      </div>
+    </div>
+
+    <aside class="stack sticky">
+      <section class="card result-hero">
+        <div class="result-label" id="outLabel">합계 금액 (부가세 포함)</div>
+        <div class="result-value" id="outMain">–</div>
+        <div class="result-sub" id="outMainSub">–</div>
+        <div class="btn-row mt12">
+          <button class="btn sm" type="button" data-copy-main="comma">복사 (쉼표 포함)</button>
+          <button class="btn sm" type="button" data-copy-main="plain">복사 (숫자만)</button>
+        </div>
+      </section>
+      <section class="card">
+        <h2>금액 내역</h2>
+        <div class="kv" id="row1"><span class="k" id="r1k">공급가액</span><span class="v" id="r1v">–</span></div>
+        <div class="kv" id="row2"><span class="k" id="r2k">부가세 (10%)</span><span class="v" id="r2v">–</span></div>
+        <div class="kv" id="row3"><span class="k" id="r3k">–</span><span class="v" id="r3v">–</span></div>
+        <div class="kv" id="row4"><span class="k" id="r4k">–</span><span class="v" id="r4v">–</span></div>
+        <div class="kv total" id="rowT"><span class="k" id="rTk">합계 금액</span><span class="v" id="rTv">–</span></div>
+        <p class="note mt12" id="outNote"></p>
+      </section>
+    </aside>
+  </div>
+
+  <details class="src">
+    <summary>기준 및 계산식 (확인일 2027-01-02)</summary>
+    <ul>
+      <li><strong>부가가치세</strong>: 부가가치세법 제30조 — 세율 10%. 과세표준 = 공급가액, 세액 = 공급가액 × 10%. 거래금액에 부가세가 포함된 경우 공급가액 = 합계 ÷ 1.1.</li>
+      <li><strong>원 단위 처리</strong>: 절사 = 버림, 반올림 = 사사오입, 올림 = 올림. 그대로 선택 시 원 미만 소수(예: 1,234.5원)를 표시합니다.</li>
+      <li><strong>할인율</strong>: 할인율(%) = (정가 − 판매가) ÷ 정가 × 100.</li>
+      <li><strong>한계</strong>: 참고용 계산이며 실제 세금계산서·견적서 금액은 거래 약정과 세무 처리 기준에 따라 확인하세요.</li>
+    </ul>
+  </details>
+
+  <div class="related">
+    <a href="../margin/">배달·마켓 마진 계산기<span>수수료·배달비 반영 순이익</span></a>
+    <a href="../savings/">예적금·복리 이자 계산기<span>세후 만기수령액·과세별</span></a>
+    <a href="../salary-table/">2027 연봉 실수령액표<span>연봉별 월 실수령액 한눈에</span></a>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2027 퀵툴 · 참고용 계산이며 세금계산서 발행·신고 금액은 세무 기준에 따라 확인하세요.</span>
+    <span><a href="../">전체 도구</a> · <a href="../about/">사이트 안내 및 개인정보처리방침</a></span>
+  </div>
+</footer>
+<script src="../assets/common.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>

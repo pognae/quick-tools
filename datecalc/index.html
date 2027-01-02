@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8RHZYSE5F2"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-8RHZYSE5F2');
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>날짜 계산기 — 디데이·영업일·근속기간·두 날짜 사이 일수 | 퀵툴</title>
+  <meta name="description" content="두 날짜 사이 일수·주수·개월·영업일, 기준일에서 N일 뒤(달력일·주말 제외 영업일), 수습 종료·계약 만료 디데이, 입사일부터 근속기간을 계산합니다.">
+  <link rel="canonical" href="https://quicktools-kr.vercel.app/datecalc/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="날짜·디데이·영업일·근속기간 계산기 | 퀵툴">
+  <meta property="og:description" content="날짜 사이 일수, 영업일 더하기, 디데이, 근속기간을 한 화면에서 계산합니다.">
+  <meta property="og:url" content="https://quicktools-kr.vercel.app/datecalc/">
+  <meta property="og:locale" content="ko_KR">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="brand-mark">Q</span>퀵툴</a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="../#tools">전체 도구</a>
+      <a href="../#faq">FAQ</a>
+      <a href="../about/">사이트 안내</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="tool-head">
+    <div class="crumb"><a href="../">퀵툴</a> / 날짜·디데이·영업일 계산기</div>
+    <h1>날짜·디데이·영업일·근속기간 계산기</h1>
+    <p class="lead">두 날짜 사이 일수·주수·개월·영업일, 기준일에서 N일 뒤(달력일 vs 주말 제외 영업일), 수습 종료·계약 만료 디데이, 입사일부터 근속기간을 한 화면에서 계산합니다.</p>
+  </div>
+
+  <div class="layout">
+    <div class="stack">
+      <div class="field">
+        <div class="seg" role="radiogroup" aria-label="계산 종류">
+          <label><input type="radio" name="dt" value="between" checked><span>두 날짜 사이</span></label>
+          <label><input type="radio" name="dt" value="add"><span>날짜 더하기</span></label>
+          <label><input type="radio" name="dt" value="dday"><span>디데이</span></label>
+          <label><input type="radio" name="dt" value="tenure"><span>근속기간</span></label>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="panelBetween">
+        <section class="card">
+          <h2>두 날짜 사이</h2>
+          <div class="field-grid">
+            <div class="field">
+              <label for="bStart">시작일</label>
+              <input type="date" id="bStart" value="2027-01-01">
+            </div>
+            <div class="field">
+              <label for="bEnd">종료일</label>
+              <input type="date" id="bEnd" value="2027-12-31">
+            </div>
+          </div>
+          <p class="note mt12">일수는 종료일 − 시작일 차이입니다. 시작일을 포함한 날짜 수, 주·개월(달력 기준), 영업일(주말 제외)을 함께 보여줍니다.</p>
+        </section>
+      </div>
+
+      <div class="tab-panel" id="panelAdd" hidden>
+        <section class="card">
+          <h2>기준일 + N일</h2>
+          <div class="field-grid">
+            <div class="field">
+              <label for="aBase">기준일</label>
+              <input type="date" id="aBase" value="2027-01-02">
+            </div>
+            <div class="field">
+              <label for="aN">더할 일수 <span class="hint">음수는 빼기</span></label>
+              <div class="unit-input"><input type="number" id="aN" value="30" step="1" inputmode="numeric"><span>일</span></div>
+            </div>
+          </div>
+          <p class="note mt12">달력일은 기준일에서 N일 뒤의 날짜, 영업일은 토요일·일요일을 건너뛰고 N번째 평일이 되는 날짜입니다. 공휴일은 반영하지 않습니다.</p>
+        </section>
+      </div>
+
+      <div class="tab-panel" id="panelDday" hidden>
+        <section class="card">
+          <h2>디데이</h2>
+          <div class="field-grid">
+            <div class="field">
+              <label for="tBase">기준일 <span class="hint">보통 오늘</span></label>
+              <input type="date" id="tBase">
+            </div>
+            <div class="field">
+              <label for="tTarget">목표일 <span class="hint">수습 종료일·계약 만료일 등</span></label>
+              <input type="date" id="tTarget" value="2027-04-02">
+            </div>
+          </div>
+          <p class="subhead mt16">기준일로 목표일 빠르게 채우기</p>
+          <div class="chips">
+            <button class="chipbtn" type="button" data-dquick="1m">수습 종료 (+3개월)</button>
+            <button class="chipbtn" type="button" data-dquick="1y">계약 만료 (+1년)</button>
+            <button class="chipbtn" type="button" data-dquick="100d">+100일</button>
+            <button class="chipbtn" type="button" data-dquick="30d">+30일</button>
+            <button class="chipbtn" type="button" data-dquick="today">오늘 날짜로</button>
+          </div>
+          <p class="note mt12">목표일이 기준일보다 뒤면 D-N(남은 일수), 같으면 D-DAY, 지났으면 D+N으로 표시합니다.</p>
+        </section>
+      </div>
+
+      <div class="tab-panel" id="panelTenure" hidden>
+        <section class="card">
+          <h2>근속기간</h2>
+          <div class="field-grid">
+            <div class="field">
+              <label for="eHire">입사일</label>
+              <input type="date" id="eHire" value="2022-01-01">
+            </div>
+            <div class="field">
+              <label for="eBase">기준일 <span class="hint">오늘·퇴사일 등</span></label>
+              <input type="date" id="eBase" value="2027-01-02">
+            </div>
+          </div>
+          <p class="note mt12">입사일을 첫 재직일로 보고 기준일까지의 년·월·일과 총일수를 계산합니다. 퇴직금 계산이 필요하면 <a class="link-arrow" href="../severance/">퇴직금·연차수당 계산기</a>를 함께 쓰세요.</p>
+        </section>
+      </div>
+    </div>
+
+    <aside class="stack sticky">
+      <section class="card result-hero">
+        <div class="result-label" id="outHeroLabel">두 날짜 사이 일수</div>
+        <div class="result-value" id="outHero">–</div>
+        <div class="result-sub" id="outHeroSub">–</div>
+      </section>
+      <section class="card">
+        <h2>자세히</h2>
+        <div class="kv" id="row1"><span class="k" id="r1k">–</span><span class="v" id="r1v">–</span></div>
+        <div class="kv" id="row2"><span class="k" id="r2k">–</span><span class="v" id="r2v">–</span></div>
+        <div class="kv" id="row3"><span class="k" id="r3k">–</span><span class="v" id="r3v">–</span></div>
+        <div class="kv" id="row4"><span class="k" id="r4k">–</span><span class="v" id="r4v">–</span></div>
+        <div class="kv" id="row5"><span class="k" id="r5k">–</span><span class="v" id="r5v">–</span></div>
+        <p class="note mt12">구분 | 영업일은 월요일~금요일만 셉니다. 대한민국 공휴일·대체공휴일은 <a class="link-arrow" href="../holiday/">2027 황금연휴 달력</a>에서 확인하세요.</p>
+      </section>
+    </aside>
+  </div>
+
+  <details class="src">
+    <summary>계산 기준 (확인일 2027-01-02)</summary>
+    <ul>
+      <li><strong>날짜 차이</strong>: 종료일 − 시작일을 24시간(86,400,000ms) 단위로 나눈 일수. 서머타임이 없는 한국 시간(Asia/Seoul) 기준입니다.</li>
+      <li><strong>개월 차이</strong>: 달력 월 기준으로 년·개월·일을 계산합니다.</li>
+      <li><strong>영업일</strong>: 토요일·일요일을 제외한 평일(월~금). 법정 공휴일과 임시공휴일은 계산에 넣지 않았습니다.</li>
+      <li><strong>근속기간</strong>: 입사일을 1일째로 포함한 재직 일수.</li>
+    </ul>
+  </details>
+
+  <div class="related">
+    <a href="../holiday/">2027 황금연휴·연차 최적 배치<span>공휴일 24일 · 최장 연휴 조합</span></a>
+    <a href="../severance/">퇴직금·연차수당 계산기<span>재직일수 자동 · 평균임금</span></a>
+    <a href="../leave-reason/">휴가·연차 사유 복붙 모음<span>상황별 22종 · 결재란·카톡·메일</span></a>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2027 퀵툴 · 영업일 계산은 주말만 제외하며 공휴일은 반영하지 않습니다.</span>
+    <span><a href="../">전체 도구</a> · <a href="../about/">사이트 안내 및 개인정보처리방침</a></span>
+  </div>
+</footer>
+<script src="../assets/common.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
